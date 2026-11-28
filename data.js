@@ -54,9 +54,14 @@ window.GOAL_PACE = "7:42";
 // Oct 5 19:00 and Oct 7 18:30 -- the Oct 5 run already logged and the Wednesday-evening run -- so
 // the rest of Oct 5 and all of Oct 6 are complete, and Oct 6 had no workout. Oct 7 was still
 // running at the pull; its run is logged regardless.
-window.DATA_THROUGH = "2026-10-06";
+//
+// Nov 23, from the Nov 24 catch-up pull at 13:11 Pacific, which covers Sep 20 - Nov 24 and closes
+// Nov 23 in full. HealthKit returned no workouts Oct 8-18, so those sessions now read missed --
+// they were not run. The Turkey Trot export (Nov 26, 16:35) covers Nov 26 only and says nothing
+// about the rest of Nov 24 or Nov 25, so it closes no new day; the race is logged regardless.
+window.DATA_THROUGH = "2026-11-23";
 
-// Logged runs. Seeded from Apple Health; latest merge Oct 7, 2026 (the Oct 7 exports) via the
+// Logged runs. Seeded from Apple Health; latest merge Nov 28, 2026 (the Oct 19, Nov 24 and Nov 26 exports) via the
 // run-health-exports Drive pipeline (see skills/run-training-analysis/SKILL.md).
 // Runs under 1.0 mi are excluded (accidental / partial recordings).
 // Fields: date (YYYY-MM-DD), dist (mi), mins — hrAvg / hrMax / elev optional.
@@ -902,6 +907,149 @@ window.SEEDED_ACTUALS = [
      {mi:3, mins:9.183, hrAvg:138},
      {mi:3.51, mins:4.700, hrAvg:136},
    ]},
+  // Mon Oct 19, from export-2026-10-19-1824 with Kai's answers from 2026-10-20-0027-corrects.
+  // The first run after an eleven-day gap (HealthKit returned no workouts Oct 8-18). 4.32 mi at
+  // 8:30/mi and 157 bpm over 453 ft of gain: a hard, hilly effort, not an easy day. Splits are
+  // Apple's own, transcribed; the last is Apple's 0.32 mi partial, not inferred. `mins` is moving
+  // time, 36:43 against 37:47 elapsed; the stop near 18:02 was a breather at a traffic light at
+  // the top of a hill, per Kai. Temperature is the export's conversion of a unitless 14 on the
+  // Fitness screen, so it is context only and no tempF field is entered.
+  {date:"2026-10-19", dist:4.32, mins:36.72, hrAvg:157, hrMax:174, cadenceAvg:166,
+   elevGainFt:453, elev:"453 ft gain",
+   note:"Knee and quad both felt good. The stop near 18:02 was a short breather at the top of a " +
+        "hill, at a traffic light. (Given Oct 20.)",
+   flags:[
+     "Hard by heart rate: 157 avg, 174 max, Apple effort label Hard. Apple's time-in-zone estimate: Z1 0:25, Z2 3:25, Z3 14:24, Z4 14:38, Z5 0:49 -- 29:02 of the 33:41 tracked sits in Z3-Z4.",
+     "Pace 8:46, 7:52, 7:58, 8:44, then 10:20/mi over the final 0.32 mi; 8:30/mi overall. Heart rate by split 160, 153, 160, 158, 159. Whether it was a planned session is not recorded.",
+     "Hilly: 453 ft of gain over 4.32 mi, about 105 ft/mi, the hilliest run per mile since the half. Per-split elevation was not available.",
+     "Elapsed 37:47 against 36:43 moving. The stop near 18:02 was a breather at a light at the top of a hill, not a knee or quad stop; whether it accounts for all 1:04 is not stated.",
+     "Knee/quad, per the monitoring rule: both felt good, per Kai. Stride change and swelling were not addressed directly -- unasked, not reported absent.",
+     "Cadence 166 spm. Whether music was on is not recorded.",
+     "Running dynamics (workout averages): 9.34 cm vertical oscillation, 265 ms ground contact, 1.17 m stride, 270 W average power. Observation only.",
+     "Cloudy, 64% humidity, air quality 46.",
+   ],
+   splits:[
+     {mi:1, mins:8.77, hrAvg:160},
+     {mi:2, mins:7.87, hrAvg:153},
+     {mi:3, mins:7.97, hrAvg:160},
+     {mi:4, mins:8.73, hrAvg:158},
+     {mi:4.32, mins:3.32, hrAvg:159},
+   ]},
+  // Oct 22 - Nov 24, from the Nov 24 catch-up pull (export-2026-11-24-1311). Aggregates only:
+  // HealthKit does not expose per-mile splits through the phone tool and no Fitness screenshots
+  // came with the pull, so none of these rows has splits. Kai has not given an account of any of
+  // them run by run. On Nov 28 he said there was no knee pain on any of them, and that he may have
+  // been getting a little sick around Nov 19-24; he feels great now. Stride change and swelling
+  // were not addressed.
+  // cadenceAvg is workout steps over workout minutes, the method that reproduces the Oct 7 row.
+  // Temperatures are HealthKit's, converted from Celsius.
+  {date:"2026-10-22", dist:3.04, mins:26.31, hrAvg:154, hrMax:173, cadenceAvg:167,
+   elevGainFt:10, elev:"10 ft gain", weather:{tempF:54},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "8:38/mi at 154 bpm on a flat route: above the Zone 2 ceiling (148) on average, so a steady effort rather than an easy one.",
+     "No splits from this pull.",
+   ]},
+  {date:"2026-10-28", dist:4.04, mins:35.31, hrAvg:149, hrMax:158, cadenceAvg:172,
+   elevGainFt:192, elev:"192 ft gain", weather:{tempF:45},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "8:44/mi at 149 bpm, one beat over the Zone 2 ceiling, with a 158 max -- close to a genuinely easy day at a pace well faster than the old 10:00-10:30 easy band.",
+     "Late-evening start (23:14 Pacific). No splits from this pull.",
+   ]},
+  {date:"2026-10-29", dist:2.9, mins:26.47, hrAvg:149, hrMax:163, cadenceAvg:163,
+   elevGainFt:24, elev:"24 ft gain", weather:{tempF:51},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "9:07/mi at 149 bpm, the evening after a 23:14 run -- back-to-back days.",
+     "No splits from this pull.",
+   ]},
+  {date:"2026-11-02", dist:4.02, mins:33.97, hrAvg:147, hrMax:162, cadenceAvg:171,
+   weather:{tempF:45},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "8:27/mi at 147 bpm: Zone 2 on average at a pace about 1:30/mi faster than the old easy band. With Oct 28 and Nov 11, the clearest sign since the half that easy pace has moved.",
+     "No elevation was recorded on this workout, so none is entered. No splits from this pull.",
+   ]},
+  {date:"2026-11-05", dist:3.1, mins:28.15, hrAvg:152, hrMax:176, cadenceAvg:164,
+   elevGainFt:11, elev:"11 ft gain", weather:{tempF:53},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "9:05/mi at 152 bpm with a 176 max on a flat route. Speed barely varied (HealthKit max 3.2 m/s), so the 176 is a heart-rate spike rather than a surge in pace; possibly a sensor artefact. Observation only.",
+     "No splits from this pull.",
+   ]},
+  {date:"2026-11-11", dist:4.01, mins:33.97, hrAvg:147, hrMax:166, cadenceAvg:171,
+   weather:{tempF:56},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "8:29/mi at 147 bpm: Zone 2 on average, the same run as Nov 2 almost to the second.",
+     "No elevation was recorded on this workout, so none is entered. No splits from this pull.",
+   ]},
+  {date:"2026-11-12", dist:3.07, mins:28.84, hrAvg:156, hrMax:170, cadenceAvg:157,
+   elevGainFt:20, elev:"20 ft gain", weather:{tempF:55},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "9:24/mi at 156 bpm, the day after Nov 11: slower than Nov 11 at nine beats higher, on a flat route. Back-to-back days.",
+     "Cadence 157 spm, the lowest of any run in the log. Whether music was on is not recorded.",
+     "No splits from this pull.",
+   ]},
+  // The planned day of Block 1's 5K time trial. This run was not the trial: 3.91 mi at 136 bpm is
+  // an easy run. Kai said on Nov 26 that the time trial was not run and the Turkey Trot stands as
+  // the block's 5K, so blocks.js moves the block's test to Nov 26.
+  {date:"2026-11-15", dist:3.91, mins:36.71, hrAvg:136, hrMax:152, cadenceAvg:164,
+   elevGainFt:173, elev:"173 ft gain", weather:{tempF:48},
+   note:"No knee pain. (Given Nov 28.)",
+   flags:[
+     "9:23/mi at 136 bpm: Zone 1 on average, the easiest run by heart rate since the half.",
+     "Not the planned 5K time trial; per Kai (Nov 26) the trial was not run and the Turkey Trot on Nov 26 stands in for it.",
+     "No splits from this pull.",
+   ]},
+  {date:"2026-11-19", dist:4.16, mins:33.85, hrAvg:158, hrMax:172, cadenceAvg:171,
+   elevGainFt:368, elev:"368 ft gain", weather:{tempF:39},
+   note:"Possibly coming down with something around this time; feels great now. No knee pain. (Given Nov 28.)",
+   flags:[
+     "8:08/mi at 158 bpm over 368 ft of gain: a hard, hilly effort.",
+     "Late-evening start (23:23 Pacific), 39 F. No splits from this pull.",
+   ]},
+  {date:"2026-11-22", dist:4.91, mins:47.04, hrAvg:169, hrMax:185, cadenceAvg:169,
+   elevGainFt:388, elev:"388 ft gain", weather:{tempF:44},
+   note:"Possibly coming down with something around this time; feels great now. No knee pain. (Given Nov 28.)",
+   flags:[
+     "The outlier of the window: the highest average heart rate of any training run (169, max 185) at the slowest pace (9:35/mi). 388 ft of climbing explains some of it, not 20 beats. Power averaged 219 W, the lowest of the window, so the effort did not go into speed.",
+     "Resting HR was 80 on Nov 22 and Nov 23 against 67-74 the week before. Kai thinks he may have been getting a little sick around then (Nov 28), which fits the high heart rate and the low power better than fitness does. Read it as an off day, not a trend.",
+     "Longest run since the Sep 19 half, and the longest in the 30 days before the Turkey Trot -- the figure the next block's long-run ramp starts from.",
+     "No splits from this pull.",
+   ]},
+  {date:"2026-11-24", dist:3.82, mins:31.7, hrAvg:165, hrMax:176, cadenceAvg:172,
+   elevGainFt:283, elev:"283 ft gain", weather:{tempF:54},
+   note:"Possibly coming down with something around this time; feels great now. No knee pain. (Given Nov 28.)",
+   flags:[
+     "8:18/mi at 165 bpm, two days before the Turkey Trot: Zone 4 on average, so a hard effort in race week.",
+     "No splits from this pull.",
+   ]},
+  // Thanksgiving, Thu Nov 26: the Turkey Trot 5K, from export-2026-11-26-1635 with Kai's account
+  // from 1640-corrects. 4997 m (3.105 mi) in 20:16, 6:32/mi -- the fastest pace in the log by
+  // 35 s/mi (the Aug 22 benchmark ran 7:21/mi over 6 mi). Pain-free before, during and after.
+  //
+  // No splits: the watch gave no distance-based laps. The phone integrated per-minute speed into
+  // indicative mile times, but that integration over-counts the distance by 2%, so it is shape,
+  // not measurement, and stays out of `splits`. The per-minute speeds themselves are measured and
+  // the flag quotes them. cadenceAvg is 3699 steps over 20.27 min, the same steps-over-minutes
+  // method as every other row. No official chip time has been given; the watch time stands.
+  {date:"2026-11-26", segment:"race", dist:3.105, mins:20.27, hrAvg:178, hrMax:186, cadenceAvg:182,
+   elevGainFt:30, elev:"30 ft gain", weather:{tempF:54},
+   note:"Thanksgiving Turkey Trot 5K. No knee or quad pain before, during or after. Ran without " +
+        "music, consciously focusing on a high cadence. The Nov 15 time trial was not run; this is " +
+        "the block's 5K. (Given Nov 26.)",
+   flags:[
+     "20:16 for 3.105 mi, 6:32/mi -- the fastest pace in the log, and a 5K about two minutes quicker than the 21:57-23:02 the Orca-block benchmarks projected.",
+     "Negative split: per-minute speed 3.6-3.9 m/s over the first four minutes (about 6:53-7:27/mi), 4.3-4.47 m/s from minute 9 to the finish (about 6:00-6:14/mi). He closed hard again -- the pattern of every genuine effort on record.",
+     "Heart rate 178 avg, 186 max: the whole race above the Zone 5 floor (170) and the highest sustained heart rate in the data. A true all-out effort.",
+     "Cadence about 182 spm, against his usual music-anchored 165-170. Kai ran without music and pushed cadence on purpose. Cadence also rises with speed on its own, so how much of the 182 was the focus and how much was 6:32 pace cannot be separated from one run.",
+     "Running dynamics: stride 1.38 m, ground contact 209 ms, vertical oscillation 9.4 cm, power 316 W average (350 max). The longest stride and shortest ground contact in the log, with oscillation no higher than his easy runs -- the extra speed went forward, not up.",
+     "Knee/quad, per the monitoring rule: no pain before, during or after, per Kai. Swelling afterwards was not addressed directly.",
+     "Flat (30 ft of gain), 54 F.",
+   ]},
 ];
 
 // Non-running load — counted for training stress, excluded from pace analysis.
@@ -943,6 +1091,15 @@ window.CROSS_TRAINING = [
    note:"Strength training, 11 min — a core, legs and upper-body mix from Apple Fitness, not the PT's sheet"},
   {date:"2026-09-28", kind:"Walking", dist:0.91, mins:17.28, hrAvg:103, hrMax:117,
    note:"Recorded walk — cross-training only"},
+  // Oct 19 - Nov 10, from the Oct 19 export and the Nov 24 catch-up pull. Aggregates only.
+  {date:"2026-10-19", kind:"Walking", dist:1.65, mins:31.98, hrAvg:105, hrMax:114,
+   note:"Recorded walk, the morning before the evening run — cross-training only"},
+  {date:"2026-10-21", kind:"Cycling", dist:3.29, mins:11.72, hrAvg:133, hrMax:156,
+   note:"Short ride, 83 ft gain — cross-training only"},
+  {date:"2026-11-07", kind:"Walking", dist:2.47, mins:50.52, hrAvg:104, hrMax:116,
+   note:"Recorded walk, 95 ft gain — cross-training only"},
+  {date:"2026-11-10", kind:"Walking", dist:2.02, mins:37.25, hrAvg:104, hrMax:113,
+   note:"Late-evening walk (started 23:49), dated by its start — cross-training only"},
 ];
 
 // Daily resting heart rate, as reported by the exports. It is the cheapest recovery
@@ -1078,6 +1235,60 @@ window.RESTING_HR = [
   // a day with no workout, is 72. Oct 7 was still running at the pull, so not entered.
   {date:"2026-10-05", bpm:76},
   {date:"2026-10-06", bpm:72},
+  // Oct 7 - Nov 23 from the Oct 19 and Nov 24 pulls, all complete days. Oct 19 is 83 for the
+  // full day against the provisional 84 the 18:24 pull showed. 95 on Oct 30 is the highest
+  // reading since the 100 of Sep 8, with no workout either side of it; context, not a finding.
+  // The series settles to 67-74 from Nov 13 to Nov 21, the lowest stretch since September, then
+  // reads 80 on Nov 22-23 around the hard Nov 22 run. Nov 24 was partial at the pull, so not
+  // entered; the Turkey Trot export did not query resting HR.
+  {date:"2026-10-07", bpm:81},
+  {date:"2026-10-08", bpm:73},
+  {date:"2026-10-09", bpm:80},
+  {date:"2026-10-10", bpm:80},
+  {date:"2026-10-11", bpm:84},
+  {date:"2026-10-12", bpm:75},
+  {date:"2026-10-13", bpm:80},
+  {date:"2026-10-14", bpm:73},
+  {date:"2026-10-15", bpm:86},
+  {date:"2026-10-16", bpm:84},
+  {date:"2026-10-17", bpm:79},
+  {date:"2026-10-18", bpm:80},
+  {date:"2026-10-19", bpm:83},
+  {date:"2026-10-20", bpm:74},
+  {date:"2026-10-21", bpm:80},
+  {date:"2026-10-22", bpm:84},
+  {date:"2026-10-23", bpm:80},
+  {date:"2026-10-24", bpm:84},
+  {date:"2026-10-25", bpm:80},
+  {date:"2026-10-26", bpm:84},
+  {date:"2026-10-27", bpm:84},
+  {date:"2026-10-28", bpm:76},
+  {date:"2026-10-29", bpm:84},
+  {date:"2026-10-30", bpm:95},
+  {date:"2026-10-31", bpm:84},
+  {date:"2026-11-01", bpm:76},
+  {date:"2026-11-02", bpm:82},
+  {date:"2026-11-03", bpm:77},
+  {date:"2026-11-04", bpm:73},
+  {date:"2026-11-05", bpm:80},
+  {date:"2026-11-06", bpm:79},
+  {date:"2026-11-07", bpm:84},
+  {date:"2026-11-08", bpm:77},
+  {date:"2026-11-09", bpm:71},
+  {date:"2026-11-10", bpm:72},
+  {date:"2026-11-11", bpm:82},
+  {date:"2026-11-12", bpm:80},
+  {date:"2026-11-13", bpm:73},
+  {date:"2026-11-14", bpm:73},
+  {date:"2026-11-15", bpm:75},
+  {date:"2026-11-16", bpm:72},
+  {date:"2026-11-17", bpm:67},
+  {date:"2026-11-18", bpm:72},
+  {date:"2026-11-19", bpm:72},
+  {date:"2026-11-20", bpm:73},
+  {date:"2026-11-21", bpm:74},
+  {date:"2026-11-22", bpm:80},
+  {date:"2026-11-23", bpm:80},
 ];
 
 // Daily heart-rate variability (SDNN, milliseconds), as reported by the exports. The pipeline
@@ -1134,4 +1345,57 @@ window.HRV = [
   // 19:47 pull had shown provisionally; Oct 6 is 34.6. No reading yet for Oct 7.
   {date:"2026-10-05", sdnnMs:39.8},
   {date:"2026-10-06", sdnnMs:34.6},
+  // Oct 7 - Nov 23 from the daily companion file of the Nov 24 pull
+  // (health-daily-2026-09-20_2026-11-24.json), complete days only. Oct 19 is 20.9 for the full
+  // day, against the 23.1 the Oct 19 pull showed partway through. Mostly 17-35 ms, as before.
+  // 67.1 on Nov 23 is the highest reading in the series, the day after the hard Nov 22 run and
+  // three days before the race; the same one-reading caution applies. Nov 24 was partial.
+  {date:"2026-10-07", sdnnMs:12.5},
+  {date:"2026-10-08", sdnnMs:21.8},
+  {date:"2026-10-09", sdnnMs:29.9},
+  {date:"2026-10-10", sdnnMs:24.6},
+  {date:"2026-10-11", sdnnMs:21.4},
+  {date:"2026-10-12", sdnnMs:38.1},
+  {date:"2026-10-13", sdnnMs:19.6},
+  {date:"2026-10-14", sdnnMs:25.2},
+  {date:"2026-10-15", sdnnMs:19.2},
+  {date:"2026-10-16", sdnnMs:34.8},
+  {date:"2026-10-17", sdnnMs:17.4},
+  {date:"2026-10-18", sdnnMs:29.1},
+  {date:"2026-10-19", sdnnMs:20.9},
+  {date:"2026-10-20", sdnnMs:20.0},
+  {date:"2026-10-21", sdnnMs:28.5},
+  {date:"2026-10-22", sdnnMs:29.4},
+  {date:"2026-10-23", sdnnMs:39.4},
+  {date:"2026-10-24", sdnnMs:27.8},
+  {date:"2026-10-25", sdnnMs:20.5},
+  {date:"2026-10-26", sdnnMs:19.4},
+  {date:"2026-10-27", sdnnMs:22.3},
+  {date:"2026-10-28", sdnnMs:31.9},
+  {date:"2026-10-29", sdnnMs:49.7},
+  {date:"2026-10-30", sdnnMs:14.8},
+  {date:"2026-10-31", sdnnMs:22.3},
+  {date:"2026-11-01", sdnnMs:22.3},
+  {date:"2026-11-02", sdnnMs:29.3},
+  {date:"2026-11-03", sdnnMs:22.8},
+  {date:"2026-11-04", sdnnMs:25.5},
+  {date:"2026-11-05", sdnnMs:35.7},
+  {date:"2026-11-06", sdnnMs:33.1},
+  {date:"2026-11-07", sdnnMs:26.1},
+  {date:"2026-11-08", sdnnMs:25.8},
+  {date:"2026-11-09", sdnnMs:22.3},
+  {date:"2026-11-10", sdnnMs:26.5},
+  {date:"2026-11-11", sdnnMs:20.0},
+  {date:"2026-11-12", sdnnMs:29.3},
+  {date:"2026-11-13", sdnnMs:21.8},
+  {date:"2026-11-14", sdnnMs:11.9},
+  {date:"2026-11-15", sdnnMs:22.2},
+  {date:"2026-11-16", sdnnMs:29.6},
+  {date:"2026-11-17", sdnnMs:27.0},
+  {date:"2026-11-18", sdnnMs:16.8},
+  {date:"2026-11-19", sdnnMs:29.3},
+  {date:"2026-11-20", sdnnMs:24.6},
+  {date:"2026-11-21", sdnnMs:23.5},
+  {date:"2026-11-22", sdnnMs:28.3},
+  {date:"2026-11-23", sdnnMs:67.1},
 ];
