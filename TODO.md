@@ -49,14 +49,13 @@ each phase.
       10K of about 42:15 (6:48/mi), but the longest run since the half is 4.91 mi.
 - [ ] **A named race** in late January, if you'd rather race than time-trial. Label and date move
       in `blocks.js`.
-- [ ] **Nov 22 and Nov 24:** what were they? Nov 22 ran 9:35/mi at 169 bpm (max 185) — the
-      highest heart rate of any training run at the slowest pace — and resting HR sat at 80 for two
-      days. Feeling unwell, a big climb, or a strap problem? Nov 24 was 165 bpm two days before the
-      race.
-- [ ] **Knee/quad on the Oct 22 – Nov 24 runs:** any pain, stride change or swelling? None of those
-      runs has your account yet.
-- [ ] **The late-October PT visit:** did it happen, and is there a new strength plan? The new block
-      still says "single-leg base from the PT's sheet (or her newer plan)".
+- [x] **Nov 19-24:** probably coming down with something; feels great now (Nov 28).
+- [x] **Knee/quad on the Oct 22 – Nov 24 runs:** no knee pain on any of them (Nov 28).
+- [x] **The PT's current plan** is on the strength days: legs Monday, coordination Wednesday, and
+      her 170 BPM cadence on easy runs. It replaces the 2024 sheet.
+- [ ] **Update the personal skill** in the claude.ai Running project: its strength section still
+      describes the April 2024 sheet as a stopgap awaiting her new plan. The new one has arrived.
+- [ ] **Her Saturday core slot** is empty on the sheet. If she gave you exercises for it, share them.
 - [ ] **Splits:** a Fitness Splits screenshot after the Tuesday sessions is enough to score them.
 
 ## Before Phase 3 (new views)

@@ -383,69 +383,76 @@ window.BLOCKS = [
     // from 6 mi up, and finished easy -- the closing surge is still a pattern.
     //
     // Cadence is written into each session because Kai asked for it, and it follows the skill's
-    // method: music holds cadence so he does not count it. Easy and long runs use a 168-172 BPM
-    // playlist, nudged to 170-174 from week 5 if it feels natural -- a gradual rise of a few
-    // percent, which is the direction the research supports. Tempo sits at 172-176. Intervals
-    // and strides carry no target: cadence rises with speed on its own, and the Turkey Trot's
-    // 182 spm belonged to 6:32/mi. Never 180 as a goal on an easy day.
+    // method: music holds cadence so he does not count it. Easy and long runs use a 170 BPM
+    // playlist, the PT's own figure for slower running in her plan (shared Nov 28), together
+    // with "glide, don't bounce". That replaced a drafted nudge from 168-172 to 170-174 in
+    // week 5: her number outranks it. Tempo sits at 172-176. Intervals and strides carry no
+    // target: cadence rises with speed on its own, and the Turkey Trot's 182 spm belonged to
+    // 6:32/mi. Never 180 as a goal on an easy day.
+    //
+    // Strength is the PT's current plan, shared by Kai on Nov 28, which replaces the 2024 sheet:
+    // legs on Monday, coordination and hops on Wednesday, the same two days this plan already
+    // had. Monday is the day after the long run and Wednesday four days before the next one, so
+    // the timing rule holds. Her plan also has a dynamic warm-up and a Saturday core slot with
+    // no exercises in it yet; neither is scheduled here.
     //
     // Every run: foam roll first, then the cue -- knee straight, landing soft -- and the stop
     // rule. Pain that changes the stride, or swelling afterwards, ends the run and gets reported.
     plan:[
       // Week 1 (Nov 28 - Dec 4) — Recover. Two days after an all-out 5K: easy running only.
-      {date:"2026-11-28", day:"Sat", type:"Easy", desc:"Recovery run, two days after the Turkey Trot — easy the whole way, heart rate at or under 148; walk a minute if it climbs. Music back on, 168–172 BPM playlist; don't chase the race's 182. 3.5 mi is fine if the legs are heavy. Foam roll first; cue on", dist:4},
+      {date:"2026-11-28", day:"Sat", type:"Easy", desc:"Recovery run, two days after the Turkey Trot — easy the whole way, heart rate at or under 148; walk a minute if it climbs. Music back on, 170 BPM playlist; glide, don't bounce. Don't chase the race's 182. 3.5 mi is fine if the legs are heavy. Foam roll first; cue on", dist:4},
       {date:"2026-11-29", day:"Sun", type:"Rest", desc:"Rest — no long run this week", dist:0},
-      {date:"2026-11-30", day:"Mon", type:"Strength", desc:"Strength — 20-30 min of the single-leg base from the PT's sheet (or her newer plan, if you have one)", dist:0},
-      {date:"2026-12-01", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — Zone 2, 168–172 BPM playlist, then six relaxed pickups on flat ground with a full walk back. Let cadence rise on the strides; don't count it", dist:4},
-      {date:"2026-12-02", day:"Wed", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
-      {date:"2026-12-03", day:"Thu", type:"Easy", desc:"Easy run — at or under 148 bpm the whole way, 168–172 BPM playlist. Club run substitutes", dist:4},
+      {date:"2026-11-30", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
+      {date:"2026-12-01", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — Zone 2, 170 BPM playlist, then six relaxed pickups on flat ground with a full walk back. Let cadence rise on the strides; don't count it", dist:4},
+      {date:"2026-12-02", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
+      {date:"2026-12-03", day:"Thu", type:"Easy", desc:"Easy run — at or under 148 bpm the whole way, 170 BPM playlist. Club run substitutes", dist:4},
       // Week 2 (Dec 5-11) — Build. First long run and first threshold work.
       {date:"2026-12-05", day:"Sat", type:"Easy", desc:"Easy run, short — the optional fourth day. Skip it if the legs say so", dist:3},
-      {date:"2026-12-06", day:"Sun", type:"Long", desc:"Long run, easy — flat and familiar, heart rate at or under 148, 168–172 BPM playlist. Even to the end, no fast finish", dist:5.25},
-      {date:"2026-12-07", day:"Mon", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2026-12-06", day:"Sun", type:"Long", desc:"Long run, easy — flat and familiar, heart rate at or under 148, 170 BPM playlist. Even to the end, no fast finish", dist:5.25},
+      {date:"2026-12-07", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
       {date:"2026-12-08", day:"Tue", type:"Tempo", desc:"1 mi WU + 2 mi at threshold + 1 mi CD — comfortably hard, a few words at a time, even across both miles. 172–176 BPM playlist for the tempo miles", dist:4},
-      {date:"2026-12-09", day:"Wed", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
-      {date:"2026-12-10", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 168–172 BPM playlist. Club run substitutes", dist:4},
+      {date:"2026-12-09", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
+      {date:"2026-12-10", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes", dist:4},
       // Week 3 (Dec 12-18) — Build.
       {date:"2026-12-12", day:"Sat", type:"Easy", desc:"Easy run, short + 4×20 s strides — optional", dist:3},
-      {date:"2026-12-13", day:"Sun", type:"Long", desc:"Long run, easy — flat and familiar, at or under 148 bpm, 168–172 BPM playlist; finish easy rather than kicking", dist:5.75},
-      {date:"2026-12-14", day:"Mon", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2026-12-13", day:"Sun", type:"Long", desc:"Long run, easy — flat and familiar, at or under 148 bpm, 170 BPM playlist; finish easy rather than kicking", dist:5.75},
+      {date:"2026-12-14", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
       {date:"2026-12-15", day:"Tue", type:"Interval", desc:"1 mi WU + 5×800 m at 5K effort (2 min easy jog between) + 1 mi CD — Turkey Trot pace, even reps, the last no faster than the first. No cadence target; let it rise with the speed", dist:4.75},
-      {date:"2026-12-16", day:"Wed", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
-      {date:"2026-12-17", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 168–172 BPM playlist. Club run substitutes", dist:4},
+      {date:"2026-12-16", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
+      {date:"2026-12-17", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes", dist:4},
       // Week 4 (Dec 19-25) — Build. Christmas at the end of it, so Thursday is short and optional.
       {date:"2026-12-19", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2026-12-20", day:"Sun", type:"Long", desc:"Long run, easy — at or under 148 bpm, 168–172 BPM playlist. Carry a gel and take it around 40 min; finish easy", dist:6.25},
-      {date:"2026-12-21", day:"Mon", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2026-12-20", day:"Sun", type:"Long", desc:"Long run, easy — at or under 148 bpm, 170 BPM playlist. Carry a gel and take it around 40 min; finish easy", dist:6.25},
+      {date:"2026-12-21", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
       {date:"2026-12-22", day:"Tue", type:"Tempo", desc:"1 mi WU + 2×1.5 mi at threshold (3 min easy jog between) + 1 mi CD — the second rep no faster than the first. 172–176 BPM playlist for the reps", dist:5.25},
-      {date:"2026-12-23", day:"Wed", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2026-12-23", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
       {date:"2026-12-24", day:"Thu", type:"Easy", desc:"Easy run, short — Christmas Eve, so skip it freely. Zone 2 if you go", dist:3},
       // Week 5 (Dec 26 - Jan 1) — Holiday down week. Less volume, no hard session, the playlist
       // nudge begins.
       {date:"2026-12-26", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2026-12-27", day:"Sun", type:"Long", desc:"Long run, easy — shorter on purpose, the down week. Try the 170–174 BPM playlist; if it feels forced, go back to 168–172", dist:5},
-      {date:"2026-12-28", day:"Mon", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2026-12-27", day:"Sun", type:"Long", desc:"Long run, easy — shorter on purpose, the down week. 170 BPM playlist", dist:5},
+      {date:"2026-12-28", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
       {date:"2026-12-29", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — Zone 2, then six relaxed pickups. No workout this week", dist:4},
-      {date:"2026-12-30", day:"Wed", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2026-12-30", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
       {date:"2026-12-31", day:"Thu", type:"Easy", desc:"Easy run, short — optional. Club run substitutes", dist:3},
       // Week 6 (Jan 2-8) — Build. The first session at 10K effort.
       {date:"2027-01-02", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-01-03", day:"Sun", type:"Long", desc:"Long run, easy — at or under 148 bpm, 170–174 BPM playlist. Gel around 40 min; finish easy", dist:6.75},
-      {date:"2027-01-04", day:"Mon", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2027-01-03", day:"Sun", type:"Long", desc:"Long run, easy — at or under 148 bpm, 170 BPM playlist. Gel around 40 min; finish easy", dist:6.75},
+      {date:"2027-01-04", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
       {date:"2027-01-05", day:"Tue", type:"Interval", desc:"1 mi WU + 3×1 mi at 10K effort (3 min easy jog between) + 1 mi CD — the slow end of the Interval band, the pace you'd hold for 6 miles. Even reps; no cadence target", dist:5.5},
-      {date:"2027-01-06", day:"Wed", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
-      {date:"2027-01-07", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170–174 BPM playlist. Club run substitutes", dist:4},
+      {date:"2027-01-06", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
+      {date:"2027-01-07", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes", dist:4},
       // Week 7 (Jan 9-15) — Peak. The longest run of the block and the longest threshold effort.
       {date:"2027-01-09", day:"Sat", type:"Easy", desc:"Easy run, short + 4×20 s strides — optional", dist:3},
-      {date:"2027-01-10", day:"Sun", type:"Long", desc:"Long run, easy — the longest of the block. Flat, familiar, fuelled (gel around 40 min), at or under 148 bpm, 170–174 BPM playlist; finish easy", dist:7.25},
-      {date:"2027-01-11", day:"Mon", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
+      {date:"2027-01-10", day:"Sun", type:"Long", desc:"Long run, easy — the longest of the block. Flat, familiar, fuelled (gel around 40 min), at or under 148 bpm, 170 BPM playlist; finish easy", dist:7.25},
+      {date:"2027-01-11", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
       {date:"2027-01-12", day:"Tue", type:"Tempo", desc:"1 mi WU + 3 mi at threshold + 1 mi CD — steady and even, not a race. 172–176 BPM playlist for the tempo miles", dist:5},
-      {date:"2027-01-13", day:"Wed", type:"Strength", desc:"Strength — single-leg base, 20-30 min", dist:0},
-      {date:"2027-01-14", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170–174 BPM playlist. Club run substitutes", dist:4},
+      {date:"2027-01-13", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
+      {date:"2027-01-14", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes", dist:4},
       // Week 8 (Jan 16-22) — Sharpen. Volume comes down; one short, quick session.
       {date:"2027-01-16", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
       {date:"2027-01-17", day:"Sun", type:"Long", desc:"Long run, easy — shorter on purpose; the taper starts here", dist:6},
-      {date:"2027-01-18", day:"Mon", type:"Strength", desc:"Strength — the last session before the test: light, bodyweight only, no hops", dist:0},
+      {date:"2027-01-18", day:"Mon", type:"Strength", desc:"Strength — the last session before the test: the Monday leg routine at bodyweight only, no hops", dist:0},
       {date:"2027-01-19", day:"Tue", type:"Interval", desc:"1 mi WU + 4×400 m at 5K effort (full recovery between) + 1 mi CD — sharpen, don't dig", dist:3.5},
       {date:"2027-01-21", day:"Thu", type:"Easy", desc:"Easy run, short — nothing hard. Club run only if it stays easy", dist:3},
       // Week 9 (Jan 23-24) — Test week: the two days the block ends on.

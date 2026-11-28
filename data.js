@@ -938,81 +938,94 @@ window.SEEDED_ACTUALS = [
   // Oct 22 - Nov 24, from the Nov 24 catch-up pull (export-2026-11-24-1311). Aggregates only:
   // HealthKit does not expose per-mile splits through the phone tool and no Fitness screenshots
   // came with the pull, so none of these rows has splits. Kai has not given an account of any of
-  // them -- what each run was, how it felt, music, and any knee symptoms are unasked, not absent.
+  // them run by run. On Nov 28 he said there was no knee pain on any of them, and that he may have
+  // been getting a little sick around Nov 19-24; he feels great now. Stride change and swelling
+  // were not addressed.
   // cadenceAvg is workout steps over workout minutes, the method that reproduces the Oct 7 row.
   // Temperatures are HealthKit's, converted from Celsius.
   {date:"2026-10-22", dist:3.04, mins:26.31, hrAvg:154, hrMax:173, cadenceAvg:167,
    elevGainFt:10, elev:"10 ft gain", weather:{tempF:54},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "8:38/mi at 154 bpm on a flat route: above the Zone 2 ceiling (148) on average, so a steady effort rather than an easy one.",
-     "No splits and no account from Kai yet.",
+     "No splits from this pull.",
    ]},
   {date:"2026-10-28", dist:4.04, mins:35.31, hrAvg:149, hrMax:158, cadenceAvg:172,
    elevGainFt:192, elev:"192 ft gain", weather:{tempF:45},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "8:44/mi at 149 bpm, one beat over the Zone 2 ceiling, with a 158 max -- close to a genuinely easy day at a pace well faster than the old 10:00-10:30 easy band.",
-     "Late-evening start (23:14 Pacific). No splits and no account from Kai yet.",
+     "Late-evening start (23:14 Pacific). No splits from this pull.",
    ]},
   {date:"2026-10-29", dist:2.9, mins:26.47, hrAvg:149, hrMax:163, cadenceAvg:163,
    elevGainFt:24, elev:"24 ft gain", weather:{tempF:51},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "9:07/mi at 149 bpm, the evening after a 23:14 run -- back-to-back days.",
-     "No splits and no account from Kai yet.",
+     "No splits from this pull.",
    ]},
   {date:"2026-11-02", dist:4.02, mins:33.97, hrAvg:147, hrMax:162, cadenceAvg:171,
    weather:{tempF:45},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "8:27/mi at 147 bpm: Zone 2 on average at a pace about 1:30/mi faster than the old easy band. With Oct 28 and Nov 11, the clearest sign since the half that easy pace has moved.",
-     "No elevation was recorded on this workout, so none is entered. No splits and no account from Kai yet.",
+     "No elevation was recorded on this workout, so none is entered. No splits from this pull.",
    ]},
   {date:"2026-11-05", dist:3.1, mins:28.15, hrAvg:152, hrMax:176, cadenceAvg:164,
    elevGainFt:11, elev:"11 ft gain", weather:{tempF:53},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "9:05/mi at 152 bpm with a 176 max on a flat route. Speed barely varied (HealthKit max 3.2 m/s), so the 176 is a heart-rate spike rather than a surge in pace; possibly a sensor artefact. Observation only.",
-     "No splits and no account from Kai yet.",
+     "No splits from this pull.",
    ]},
   {date:"2026-11-11", dist:4.01, mins:33.97, hrAvg:147, hrMax:166, cadenceAvg:171,
    weather:{tempF:56},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "8:29/mi at 147 bpm: Zone 2 on average, the same run as Nov 2 almost to the second.",
-     "No elevation was recorded on this workout, so none is entered. No splits and no account from Kai yet.",
+     "No elevation was recorded on this workout, so none is entered. No splits from this pull.",
    ]},
   {date:"2026-11-12", dist:3.07, mins:28.84, hrAvg:156, hrMax:170, cadenceAvg:157,
    elevGainFt:20, elev:"20 ft gain", weather:{tempF:55},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "9:24/mi at 156 bpm, the day after Nov 11: slower than Nov 11 at nine beats higher, on a flat route. Back-to-back days.",
      "Cadence 157 spm, the lowest of any run in the log. Whether music was on is not recorded.",
-     "No splits and no account from Kai yet.",
+     "No splits from this pull.",
    ]},
   // The planned day of Block 1's 5K time trial. This run was not the trial: 3.91 mi at 136 bpm is
   // an easy run. Kai said on Nov 26 that the time trial was not run and the Turkey Trot stands as
   // the block's 5K, so blocks.js moves the block's test to Nov 26.
   {date:"2026-11-15", dist:3.91, mins:36.71, hrAvg:136, hrMax:152, cadenceAvg:164,
    elevGainFt:173, elev:"173 ft gain", weather:{tempF:48},
+   note:"No knee pain. (Given Nov 28.)",
    flags:[
      "9:23/mi at 136 bpm: Zone 1 on average, the easiest run by heart rate since the half.",
      "Not the planned 5K time trial; per Kai (Nov 26) the trial was not run and the Turkey Trot on Nov 26 stands in for it.",
-     "No splits and no account from Kai yet.",
+     "No splits from this pull.",
    ]},
   {date:"2026-11-19", dist:4.16, mins:33.85, hrAvg:158, hrMax:172, cadenceAvg:171,
    elevGainFt:368, elev:"368 ft gain", weather:{tempF:39},
+   note:"Possibly coming down with something around this time; feels great now. No knee pain. (Given Nov 28.)",
    flags:[
      "8:08/mi at 158 bpm over 368 ft of gain: a hard, hilly effort.",
-     "Late-evening start (23:23 Pacific), 39 F. No splits and no account from Kai yet.",
+     "Late-evening start (23:23 Pacific), 39 F. No splits from this pull.",
    ]},
   {date:"2026-11-22", dist:4.91, mins:47.04, hrAvg:169, hrMax:185, cadenceAvg:169,
    elevGainFt:388, elev:"388 ft gain", weather:{tempF:44},
+   note:"Possibly coming down with something around this time; feels great now. No knee pain. (Given Nov 28.)",
    flags:[
      "The outlier of the window: the highest average heart rate of any training run (169, max 185) at the slowest pace (9:35/mi). 388 ft of climbing explains some of it, not 20 beats. Power averaged 219 W, the lowest of the window, so the effort did not go into speed.",
-     "Resting HR was 80 on Nov 22 and Nov 23 against 67-74 the week before. Illness, poor sleep, a hard climb or a sensor problem all fit; ask Kai before reading anything into it.",
+     "Resting HR was 80 on Nov 22 and Nov 23 against 67-74 the week before. Kai thinks he may have been getting a little sick around then (Nov 28), which fits the high heart rate and the low power better than fitness does. Read it as an off day, not a trend.",
      "Longest run since the Sep 19 half, and the longest in the 30 days before the Turkey Trot -- the figure the next block's long-run ramp starts from.",
-     "No splits and no account from Kai yet.",
+     "No splits from this pull.",
    ]},
   {date:"2026-11-24", dist:3.82, mins:31.7, hrAvg:165, hrMax:176, cadenceAvg:172,
    elevGainFt:283, elev:"283 ft gain", weather:{tempF:54},
+   note:"Possibly coming down with something around this time; feels great now. No knee pain. (Given Nov 28.)",
    flags:[
      "8:18/mi at 165 bpm, two days before the Turkey Trot: Zone 4 on average, so a hard effort in race week.",
-     "No splits and no account from Kai yet.",
+     "No splits from this pull.",
    ]},
   // Thanksgiving, Thu Nov 26: the Turkey Trot 5K, from export-2026-11-26-1635 with Kai's account
   // from 1640-corrects. 4997 m (3.105 mi) in 20:16, 6:32/mi -- the fastest pace in the log by
