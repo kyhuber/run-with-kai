@@ -39,6 +39,26 @@ each phase.
 - [ ] **Wednesday's strength session** didn't show up on the watch. If you did it, say so; if not,
       Friday still works — the rule is only never the day of, or the day before, a long run.
 
+## Winter 10K block (drafted Nov 28)
+
+- [ ] **Merge the Nov 28 PR** — it logs everything since Oct 19 (12 runs, a ride, three walks, the
+      Turkey Trot), moves Block 1's test to the Turkey Trot, and adds the Winter 10K block
+      (Nov 28 – Jan 24, ending in a 10K time trial). Edit any session in `blocks.js`, or say what
+      to change. `DATA_THROUGH` is Nov 23.
+- [ ] **Goal pace for the Winter 10K**, if you want one. It is `null`; the Turkey Trot projects a
+      10K of about 42:15 (6:48/mi), but the longest run since the half is 4.91 mi.
+- [ ] **A named race** in late January, if you'd rather race than time-trial. Label and date move
+      in `blocks.js`.
+- [ ] **Nov 22 and Nov 24:** what were they? Nov 22 ran 9:35/mi at 169 bpm (max 185) — the
+      highest heart rate of any training run at the slowest pace — and resting HR sat at 80 for two
+      days. Feeling unwell, a big climb, or a strap problem? Nov 24 was 165 bpm two days before the
+      race.
+- [ ] **Knee/quad on the Oct 22 – Nov 24 runs:** any pain, stride change or swelling? None of those
+      runs has your account yet.
+- [ ] **The late-October PT visit:** did it happen, and is there a new strength plan? The new block
+      still says "single-leg base from the PT's sheet (or her newer plan)".
+- [ ] **Splits:** a Fitness Splits screenshot after the Tuesday sessions is enough to score them.
+
 ## Before Phase 3 (new views)
 
 - [ ] **`Z2_BAND`** for the aerobic-efficiency chart. Your project notes conflict between

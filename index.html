@@ -14,8 +14,8 @@
      separately, so without it a fresh page can load a stale dataset -- and
      since the page now reads DATA_THROUGH from data.js, that pairing would
      silently fall back to calling unsynced sessions missed. -->
-<script src="data.js?v=26"></script>
-<script src="blocks.js?v=4"></script>
+<script src="data.js?v=27"></script>
+<script src="blocks.js?v=5"></script>
 
 <style>
   :root{
@@ -845,7 +845,7 @@
   // The official chip time when the race row carries one, trimmed to the second; the
   // watch's clock otherwise. Rendering only -- every pace and split is computed from the
   // watch's own `mins` and `dist`, which stay the record.
-  function finishClock(a){ return a.officialTime ? a.officialTime.replace(/\.\d+$/, "") : fmtClock(a.mins); }
+  function finishClock(a){ return a.officialTime ? a.officialTime.replace(/\.\d+$/, "") : fmtTime(a.mins); }
 
   function renderHero(){
     document.title = "Run with Kai";
