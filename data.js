@@ -59,7 +59,12 @@ window.GOAL_PACE = "7:42";
 // Nov 23 in full. HealthKit returned no workouts Oct 8-18, so those sessions now read missed --
 // they were not run. The Turkey Trot export (Nov 26, 16:35) covers Nov 26 only and says nothing
 // about the rest of Nov 24 or Nov 25, so it closes no new day; the race is logged regardless.
-window.DATA_THROUGH = "2026-11-23";
+//
+// Nov 27, from the Nov 28 16:30 pull over Nov 25-28: two workouts (the Turkey Trot and the Nov 28
+// run), no walks or other workouts, Nov 25-27 complete. Nov 28 was still running at the pull.
+// The rest of Nov 24 after the 13:11 catch-up pull is the one stretch no pull has covered; no
+// plan has a session on it.
+window.DATA_THROUGH = "2026-11-27";
 
 // Logged runs. Seeded from Apple Health; latest merge Nov 28, 2026 (the Oct 19, Nov 24 and Nov 26 exports) via the
 // run-health-exports Drive pipeline (see skills/run-training-analysis/SKILL.md).
@@ -1050,22 +1055,25 @@ window.SEEDED_ACTUALS = [
      "Knee/quad, per the monitoring rule: no pain before, during or after, per Kai. Swelling afterwards was not addressed directly.",
      "Flat (30 ft of gain), 54 F.",
    ]},
-  // Sat Nov 28, Winter 10K week 1: the recovery run two days after the Turkey Trot. Transcribed
-  // from Kai's Splits / Heart Rate screenshot (shared 16:27 Pacific); no Drive export yet.
-  // Splits and heart rate are Apple's own. The screenshot has no Summary panel, so `dist` and
-  // `mins` are arithmetic on Apple's displayed figures, not measured totals: mins is the sum of
-  // the five split times (45:07), and the last split's 10:32 at 13:37/mi puts it at 0.77 mi, so
-  // dist is 4.77. Both are provisional; replace them with the Summary screen's distance and
-  // workout time when an export or screenshot brings them. No cadence, elevation or weather.
-  {date:"2026-11-28", dist:4.77, mins:45.12, hrAvg:134, hrMax:151,
+  // Sat Nov 28, Winter 10K week 1: the recovery run two days after the Turkey Trot. From
+  // export-2026-11-28-1630 with Kai's account from 1643-corrects. Splits and zone times are
+  // Apple's, transcribed from Kai's screenshot; distance, moving time, elevation, cadence and
+  // dynamics are HealthKit's, and the split times reconcile with them (45:07 against 45:08
+  // moving; 4 full miles + Apple's 0.77 mi partial = 4.77). Elapsed 46:15, so about a minute was
+  // not counted as moving. cadenceAvg is steps over moving time, and the slow closing stretch
+  // pulls it down, so it understates the cadence of the running miles.
+  {date:"2026-11-28", dist:4.77, mins:45.14, hrAvg:134, hrMax:151, cadenceAvg:159,
+   elevGainFt:462, elev:"462 ft gain", weather:{tempF:49},
+   note:"Slowed down over the last stretch to talk with a neighbour. No pain. (Given Nov 28.)",
    flags:[
-     "Recovery run done right on heart rate: 134 avg, 151 max. Apple's time-in-zone estimate: Z1 25:47, Z2 13:06, Z3 0:30, nothing above -- 30 seconds over the ceiling in the whole run. The 39:23 tracked is short of the 45:07 the splits add up to, and the graph starts late, so the heart-rate record is not complete.",
-     "Pace 8:54, 9:14, 8:39, 7:48, then 13:37/mi over the final 0.77 mi. Heart rate by split 126, 137, 134, 142, 130. Miles 1-3 sit in the Easy band (8:45-9:45), mile 3 by 6 s. Mile 4 at 7:48 is 57 s/mi faster than the band -- a fast finish on a run asked to stay easy, though at only 142 bpm. Whether it was downhill is not recorded.",
-     "The final 0.77 mi at 13:37/mi and 130 bpm reads as a walk or a stop, matching the heart-rate dip late in the graph. Not stated by Kai -- ask.",
-     "126 bpm at 8:54/mi in mile 1, against 147 at 8:27-8:29 on Nov 2 and Nov 11: a much lower heart rate for a similar pace. One run, and the earlier ones may have been during the illness, but it is the first sign the sickness has passed.",
-     "Distance is about 4.77 against the 4 planned (3.5 allowed). The last 0.77 was slow enough that the running itself was about 4 mi.",
+     "Recovery run done right on heart rate: 134 avg, 151 max. Apple's time-in-zone estimate: Z1 25:47, Z2 13:06, Z3 0:30, nothing above -- 30 seconds over the Zone 2 ceiling in the whole run, over 462 ft of climbing.",
+     "Pace 8:54, 9:14, 8:39, 7:48, then 13:37/mi over the final 0.77 mi. Heart rate by split 126, 137, 134, 142, 130. Miles 1-4 average 8:39/mi. Mile 4 at 7:48 is 57 s/mi faster than the Easy band (8:45-9:45) -- a fast finish on a run asked to stay easy, though at only 142 bpm. Per-split elevation is not available, so whether mile 4 ran downhill is unconfirmed.",
+     "The final 0.77 mi was slowed to talk with a neighbour, per Kai: a social stop, not a symptom, and not representative of running pace.",
+     "126 bpm at 8:54/mi in mile 1, against 147 at 8:27-8:29 on Nov 2 and Nov 11 -- on a hillier route (about 97 ft/mi). One run, and the earlier ones may have been during the illness, but it is the first sign the sickness has passed.",
+     "Cadence 159 spm by steps over moving time, under the 170 the playlist asks for. The neighbour stretch pulls the average down, so the running miles were higher by an unknown amount; whether the 170 BPM playlist was on is not recorded.",
+     "Running dynamics (workout averages): 245 W, 1.11 m stride, 273 ms ground contact, 9.4 cm vertical oscillation. Observation only.",
      "Zone boundaries on this screen: Z1 <139, Z2 140-149, Z3 150-159, Z4 160-169, Z5 170+. One beat up from the Oct 5-19 views; HR_ZONES moves with it.",
-     "Not in the screenshot: cadence, whether the 170 BPM playlist was on, elevation, weather, and Kai's account of the knee. Unasked, not absent.",
+     "Knee/quad, per the monitoring rule: no pain, per Kai. Swelling not addressed directly.",
    ],
    splits:[
      {mi:1, mins:8.900, hrAvg:126},
@@ -1313,6 +1321,10 @@ window.RESTING_HR = [
   {date:"2026-11-21", bpm:74},
   {date:"2026-11-22", bpm:80},
   {date:"2026-11-23", bpm:80},
+  // Nov 25-27 from the Nov 28 16:30 pull, complete days. Nov 28 was partial, so not entered.
+  {date:"2026-11-25", bpm:81},
+  {date:"2026-11-26", bpm:78},
+  {date:"2026-11-27", bpm:77},
 ];
 
 // Daily heart-rate variability (SDNN, milliseconds), as reported by the exports. The pipeline
@@ -1422,4 +1434,8 @@ window.HRV = [
   {date:"2026-11-21", sdnnMs:23.5},
   {date:"2026-11-22", sdnnMs:28.3},
   {date:"2026-11-23", sdnnMs:67.1},
+  // Nov 25-27 from the Nov 28 16:30 pull (daily averages), complete days.
+  {date:"2026-11-25", sdnnMs:32.2},
+  {date:"2026-11-26", sdnnMs:24.8},
+  {date:"2026-11-27", sdnnMs:20.0},
 ];
