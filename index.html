@@ -14,8 +14,8 @@
      separately, so without it a fresh page can load a stale dataset -- and
      since the page now reads DATA_THROUGH from data.js, that pairing would
      silently fall back to calling unsynced sessions missed. -->
-<script src="data.js?v=28"></script>
-<script src="blocks.js?v=6"></script>
+<script src="data.js?v=29"></script>
+<script src="blocks.js?v=7"></script>
 
 <style>
   :root{
@@ -497,8 +497,12 @@
   // above, and the Zone 2 ceiling -- the easy-day test -- is 148. Zones 4 and 5 did not move.
   // Past runs on this page are labelled against today's bands; the archived Orca page keeps
   // the bands it had.
-  const HR_ZONES = {asOf:"2026-10-05", bands:[
-    {zone:1, max:138}, {zone:2, max:148}, {zone:3, max:159},
+  //
+  // Nov 28: back up a beat. The Heart Rate screen for the Nov 28 run reads Z1 <139, Z2 140-149,
+  // Z3 150-159 -- the September boundaries again -- so zone 1 tops out at 139 and the Zone 2
+  // ceiling is 149. Zones 4 and 5 did not move.
+  const HR_ZONES = {asOf:"2026-11-28", bands:[
+    {zone:1, max:139}, {zone:2, max:149}, {zone:3, max:159},
     {zone:4, max:169}, {zone:5, max:Infinity},
   ]};
   function hrZone(bpm){ return HR_ZONES.bands.find(b=>bpm<=b.max).zone; }

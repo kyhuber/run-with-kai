@@ -1050,6 +1050,30 @@ window.SEEDED_ACTUALS = [
      "Knee/quad, per the monitoring rule: no pain before, during or after, per Kai. Swelling afterwards was not addressed directly.",
      "Flat (30 ft of gain), 54 F.",
    ]},
+  // Sat Nov 28, Winter 10K week 1: the recovery run two days after the Turkey Trot. Transcribed
+  // from Kai's Splits / Heart Rate screenshot (shared 16:27 Pacific); no Drive export yet.
+  // Splits and heart rate are Apple's own. The screenshot has no Summary panel, so `dist` and
+  // `mins` are arithmetic on Apple's displayed figures, not measured totals: mins is the sum of
+  // the five split times (45:07), and the last split's 10:32 at 13:37/mi puts it at 0.77 mi, so
+  // dist is 4.77. Both are provisional; replace them with the Summary screen's distance and
+  // workout time when an export or screenshot brings them. No cadence, elevation or weather.
+  {date:"2026-11-28", dist:4.77, mins:45.12, hrAvg:134, hrMax:151,
+   flags:[
+     "Recovery run done right on heart rate: 134 avg, 151 max. Apple's time-in-zone estimate: Z1 25:47, Z2 13:06, Z3 0:30, nothing above -- 30 seconds over the ceiling in the whole run. The 39:23 tracked is short of the 45:07 the splits add up to, and the graph starts late, so the heart-rate record is not complete.",
+     "Pace 8:54, 9:14, 8:39, 7:48, then 13:37/mi over the final 0.77 mi. Heart rate by split 126, 137, 134, 142, 130. Miles 1-3 sit in the Easy band (8:45-9:45), mile 3 by 6 s. Mile 4 at 7:48 is 57 s/mi faster than the band -- a fast finish on a run asked to stay easy, though at only 142 bpm. Whether it was downhill is not recorded.",
+     "The final 0.77 mi at 13:37/mi and 130 bpm reads as a walk or a stop, matching the heart-rate dip late in the graph. Not stated by Kai -- ask.",
+     "126 bpm at 8:54/mi in mile 1, against 147 at 8:27-8:29 on Nov 2 and Nov 11: a much lower heart rate for a similar pace. One run, and the earlier ones may have been during the illness, but it is the first sign the sickness has passed.",
+     "Distance is about 4.77 against the 4 planned (3.5 allowed). The last 0.77 was slow enough that the running itself was about 4 mi.",
+     "Zone boundaries on this screen: Z1 <139, Z2 140-149, Z3 150-159, Z4 160-169, Z5 170+. One beat up from the Oct 5-19 views; HR_ZONES moves with it.",
+     "Not in the screenshot: cadence, whether the 170 BPM playlist was on, elevation, weather, and Kai's account of the knee. Unasked, not absent.",
+   ],
+   splits:[
+     {mi:1, mins:8.900, hrAvg:126},
+     {mi:2, mins:9.233, hrAvg:137},
+     {mi:3, mins:8.650, hrAvg:134},
+     {mi:4, mins:7.800, hrAvg:142},
+     {mi:4.77, mins:10.533, hrAvg:130},
+   ]},
 ];
 
 // Non-running load — counted for training stress, excluded from pace analysis.
