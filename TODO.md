@@ -63,11 +63,12 @@ each phase.
 - [ ] **Merge the Eugene PR.** It adds the `eugene-2027` block (Jan 25 – Apr 25), keeps the Winter
       block's long runs on the 110% ramp now that Dec 6 is known to have no long run, and adds the
       guardrails, the Sunday readiness check and the run-history step.
-- [ ] **Register for Eugene** if you haven't, and book somewhere to stay for Apr 23–25.
-- [ ] **The peak long run.** Your 110% rule puts it at 15.5 mi on Apr 4. Most first-marathon plans
-      reach 18–20. Keep the rule, or bend it (and show your PT the long-run progression either way).
-- [ ] **What Eugene is for:** finish strong and healthy, or a time? A time goal waits for the
-      Jan 24 10K either way.
+- [ ] **Register for Eugene** next week (on Kai's Sunday planning list, Dec 11), and book somewhere
+      to stay for Apr 23–25.
+- [x] **Peak long run: 18 mi on Apr 4** (Dec 11). The ramp rule is bent to 112.5% for this build.
+      Worth showing your PT the long-run progression in `blocks.js`.
+- [x] **What Eugene is for:** finish strong and healthy (Dec 11). A time goal can come from the
+      benchmarks later.
 - [ ] **Add the running check to your Sunday planning chat:** "include my weekly running check".
 - [ ] **Merge the Dec 10 exports** in the next Claude Code session (`export-2026-12-10-2351.json`
       and its correction `-2353`: the Dec 3, 5 and 10 runs, the Dec 10 strength session, resting HR
