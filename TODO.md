@@ -106,3 +106,14 @@ each phase.
       episode, which the run log says must happen before the next block is built in earnest, and
       a **new strength plan oriented to running and skiing**. Until then, rows 3–10 of her 2024
       sheet are the starting point, as she suggested. Both go in the personal skill, not here.
+
+## Dec 8 data PR
+
+- [ ] **Merge the Dec 8 PR** — it logs Nov 28 (recovery run), Dec 1 (coordination strength, 45 min
+      by your account), Dec 2 (easy + strides) and Dec 8 (tempo, with the hardware-store stop),
+      applies the Dec 1/2 swap from the Dec 2 handoff, and moves the Zone 2 ceiling to 147 per
+      Apple's Dec 8 screen. `DATA_THROUGH` is Dec 1.
+- [ ] **Dec 3–7 were never pulled.** Did you run Thursday Dec 3, Saturday Dec 5, and the Dec 6
+      long run (5.25)? A pull covering Dec 3–7 settles it. Sunday's 5.75 depends on Dec 6: without
+      it, run 5.25 again (ramp rule).
+- [ ] **Swelling** after the Dec 8 tempo — none expected, but not asked.

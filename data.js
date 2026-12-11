@@ -59,9 +59,17 @@ window.GOAL_PACE = "7:42";
 // Nov 23 in full. HealthKit returned no workouts Oct 8-18, so those sessions now read missed --
 // they were not run. The Turkey Trot export (Nov 26, 16:35) covers Nov 26 only and says nothing
 // about the rest of Nov 24 or Nov 25, so it closes no new day; the race is logged regardless.
-window.DATA_THROUGH = "2026-11-23";
+//
+// Dec 1, from the Dec 2 pull at 13:55 Pacific, which found no workouts Nov 29 - Dec 1 (the Nov 28
+// pull had already found none Nov 25-27 beyond the two runs). Dec 2 was still running at the
+// pull. The Dec 8 pull at 23:15 covered Dec 8 only and says outright that Dec 3-7 were not
+// queried, so it closes nothing: Dec 3-7 sessions read "Awaiting data" until a pull covers them,
+// rather than "Missed" on days nobody has looked at. The Dec 2 and Dec 8 runs are logged
+// regardless. (The rest of Nov 24, after that day's 13:11 pull, is still unseen; no session
+// falls on it.)
+window.DATA_THROUGH = "2026-12-01";
 
-// Logged runs. Seeded from Apple Health; latest merge Nov 28, 2026 (the Oct 19, Nov 24 and Nov 26 exports) via the
+// Logged runs. Seeded from Apple Health; latest merge Dec 8, 2026 (the Nov 28, Dec 2 and Dec 8 exports) via the
 // run-health-exports Drive pipeline (see skills/run-training-analysis/SKILL.md).
 // Runs under 1.0 mi are excluded (accidental / partial recordings).
 // Fields: date (YYYY-MM-DD), dist (mi), mins — hrAvg / hrMax / elev optional.
@@ -1050,6 +1058,73 @@ window.SEEDED_ACTUALS = [
      "Knee/quad, per the monitoring rule: no pain before, during or after, per Kai. Swelling afterwards was not addressed directly.",
      "Flat (30 ft of gain), 54 F.",
    ]},
+  // Sat Nov 28, from export-2026-11-28-1630 with Kai's account from 1643-corrects. The recovery
+  // run two days after the Turkey Trot. Splits are Apple's, transcribed from the Fitness screen;
+  // the 0.77 mi closing partial is slow because he stopped to talk with a neighbor. cadenceAvg is
+  // steps over moving time and is pulled down by that stretch.
+  {date:"2026-11-28", dist:4.77, mins:45.14, hrAvg:134, hrMax:151, cadenceAvg:159,
+   elevGainFt:462, elev:"462 ft gain", weather:{tempF:49},
+   note:"Slowed for the last 0.77 mi to talk with a neighbor. No pain. (Given Nov 28.)",
+   flags:[
+     "Recovery run, and a genuinely easy one: 134 bpm average, 151 max, Apple's zones Z1 25:47, Z2 13:06, Z3 0:30 -- 99% of the run at or under Zone 2, over 462 ft of climbing.",
+     "Miles 1-4 ran 8:54 / 9:14 / 8:39 / 7:48 (8:39/mi together). Mile 4 at 7:48 is quicker than a recovery day needs, at 142 bpm.",
+     "The 0.77 mi partial at 13:37/mi is the neighbor stop, not a symptom.",
+     "Cadence 159 spm (steps over moving time) includes the slow social stretch, so it understates running cadence.",
+     "Running dynamics (workout averages): 9.4 cm vertical oscillation, 273 ms ground contact, 1.11 m stride, 245 W.",
+   ],
+   splits:[
+     {mi:1, mins:8.90, hrAvg:126},
+     {mi:2, mins:9.23, hrAvg:137},
+     {mi:3, mins:8.65, hrAvg:134},
+     {mi:4, mins:7.80, hrAvg:142},
+     {mi:4.77, mins:10.53, hrAvg:130},
+   ]},
+  // Wed Dec 2, from export-2026-12-02-1355 (supersedes 1351). Easy run + strides, swapped from
+  // Tuesday per handoff-2026-12-02. Splits are Apple's from Kai's Fitness screenshot; the 0.85 mi
+  // partial holds the strides and their walk-backs. No HR samples before 12:48, so mile 1's HR
+  // and hrAvg likely read a little low. No cadence: steps over time would include the walk-backs.
+  {date:"2026-12-02", dist:4.85, mins:47.81, hrAvg:135, hrMax:152, calories:542, weather:{tempF:49},
+   note:"Knee and quad both fine. \"Truly felt like an easy run, almost not even a workout.\" " +
+        "The watch gave 8 strides, not the planned 6. (Given Dec 2.)",
+   flags:[
+     "Easy miles 9:07 / 9:15 / 9:16 / 9:24 at 131 / 138 / 139 / 144 bpm: Zone 1-2 throughout, the easy day the plan asked for. Apple's zones Z1 26:37, Z2 15:43, Z3 0:45.",
+     "Slow drift: pace eased 17 s/mi over four miles while heart rate rose 13 bpm, with a two-minute rise to 148-152 in mile 4 at flat pace (terrain unknown). Small, and an easy run, but worth watching on the long runs.",
+     "8 strides against 6 planned (watch-programmed, per Kai). Peak instantaneous speeds of about 5:46-6:05/mi -- maxima, not stride averages.",
+     "Knee/quad: no symptoms, per Kai.",
+   ],
+   splits:[
+     {mi:1, mins:9.12, hrAvg:131},
+     {mi:2, mins:9.25, hrAvg:138},
+     {mi:3, mins:9.27, hrAvg:139},
+     {mi:4, mins:9.40, hrAvg:144},
+     {mi:4.85, mins:10.73, hrAvg:122},
+   ]},
+  // Tue Dec 8, from export-2026-12-08-2306 with Kai's account from 2315 (corrects). The first
+  // threshold session of the Winter block. `mins` is moving time: 33:35 against 49:32 elapsed,
+  // the ~16 min stop being an errand at the hardware store about four minutes into mile 2. So
+  // mile 2 spans the stop and the restart, and mile 3 is the one continuous hard mile. The
+  // closing 0.14 mi split is the phone's inference over a small remainder: indicative only.
+  // Wind and sky were forecast, not observed, and stay out of the weather object.
+  {date:"2026-12-08", dist:4.14, mins:33.58, hrAvg:147, hrMax:174, calories:469,
+   elevGainFt:204, elev:"204 ft gain", weather:{tempF:48},
+   note:"Ran to the hardware store, stopped to buy something, ran back -- the ~16 min stop is " +
+        "an errand, not a rest or a symptom. Knee and quad felt fine; nothing hurt or changed " +
+        "his stride. (Given Dec 8.)",
+   flags:[
+     "Planned 1 mi WU + 2 mi threshold + 1 mi CD. Run: 8:21 warm-up, then 7:40 for a mile broken by the errand stop, then 6:59, then a 9:09 cooldown. One continuous threshold mile, not two.",
+     "Mile 3 at 6:59 sits on the fast edge of the Tempo band (7:00-7:15) at 162 bpm average, climbing to 170-172 for about four minutes: Apple logged 3:17 in Zone 5. Threshold belongs in Zone 4; this finished above it.",
+     "Context for the Zone 5 time, not a correction: the hard mile came straight after a 16 min standstill with no fresh warm-up, on a hillier return leg (204 ft over the run, return about 2.6 mi against 1.5 out), on an evening forecast for 10-15 mph wind gusting to 25.",
+     "Apple's zones on this screen: Z1 <137, Z2 138-147, Z3 148-158, Z4 159-169, Z5 170+ -- two beats lower through Z3 than the Dec 2 screen. Zone times Z1 4:10, Z2 9:20, Z3 10:42, Z4 3:21, Z5 3:17.",
+     "Running dynamics (workout averages): 9.2 cm vertical oscillation, 255 ms ground contact, 1.16 m stride, 266 W average, 478 W max. Through the hard section stride ran long and ground contact short; the cooldown went the other way.",
+     "Knee/quad, per the monitoring rule: fine, no change to his stride, per Kai.",
+   ],
+   splits:[
+     {mi:1, mins:8.35, hrAvg:138},
+     {mi:2, mins:7.67, hrAvg:142},
+     {mi:3, mins:6.98, hrAvg:162},
+     {mi:4, mins:9.15, hrAvg:148},
+     {mi:4.14, mins:1.38, hrAvg:147},
+   ]},
 ];
 
 // Non-running load — counted for training stress, excluded from pace analysis.
@@ -1100,6 +1175,10 @@ window.CROSS_TRAINING = [
    note:"Recorded walk, 95 ft gain — cross-training only"},
   {date:"2026-11-10", kind:"Walking", dist:2.02, mins:37.25, hrAvg:104, hrMax:113,
    note:"Late-evening walk (started 23:49), dated by its start — cross-training only"},
+  // Tue Dec 1: the PT's coordination session, swapped with Wednesday's run (handoff-2026-12-02).
+  // Not recorded on the watch; the 45 minutes is Kai's own account, carried in the Dec 2 export.
+  {date:"2026-12-01", kind:"Strength", mins:45,
+   note:"PT coordination session, 45 min by Kai's account (not watch-recorded) — swapped with Wednesday's run"},
 ];
 
 // Daily resting heart rate, as reported by the exports. It is the cheapest recovery
@@ -1289,6 +1368,17 @@ window.RESTING_HR = [
   {date:"2026-11-21", bpm:74},
   {date:"2026-11-22", bpm:80},
   {date:"2026-11-23", bpm:80},
+  // Nov 25-27 from export-2026-11-28-1630, Nov 29 - Dec 2 from 2026-12-02-1355, Dec 8 from
+  // 2026-12-08-2315. Nov 25's 81 is the highest in the series, the day before the Turkey Trot and
+  // inside the stretch Kai thinks he was coming down with something. Back to 67 by Dec 8.
+  {date:"2026-11-25", bpm:81},
+  {date:"2026-11-26", bpm:78},
+  {date:"2026-11-27", bpm:77},
+  {date:"2026-11-29", bpm:73},
+  {date:"2026-11-30", bpm:70},
+  {date:"2026-12-01", bpm:73},
+  {date:"2026-12-02", bpm:75},
+  {date:"2026-12-08", bpm:67},
 ];
 
 // Daily heart-rate variability (SDNN, milliseconds), as reported by the exports. The pipeline
@@ -1398,4 +1488,8 @@ window.HRV = [
   {date:"2026-11-21", sdnnMs:23.5},
   {date:"2026-11-22", sdnnMs:28.3},
   {date:"2026-11-23", sdnnMs:67.1},
+  // Nov 25-27 from export-2026-11-28-1630 (daily averages). No HRV in the Dec exports.
+  {date:"2026-11-25", sdnnMs:32.2},
+  {date:"2026-11-26", sdnnMs:24.8},
+  {date:"2026-11-27", sdnnMs:20.0},
 ];
