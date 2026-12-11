@@ -45,8 +45,10 @@ description: Use when Kai asks to check his running/workout data, review recent 
   (Jan 25 – Apr 25) is the build. No goal pace until Kai sets one: the Jan 24 10K gives a
   provisional one, and the Mar 23 goal-pace session confirms or resets it. Riegel from a 5K or
   10K overstates a first marathon on modest mileage, so the page's projection is a ceiling, not a
-  forecast. The long-run ramp rule puts the peak at 15.5 mi on Apr 4. Most plans reach 18–20, and
-  whether to bend the rule to get there is Kai's call, never a default.
+  forecast. **The goal, in Kai's words: finish strong and healthy.** A time goal can come later,
+  from benchmarks inside the block. **Peak long run: 18 mi on Apr 4**, three weeks out, in line
+  with most first-marathon plans. Kai chose it on Dec 11 over the 15.5 mi his 110% rule allowed,
+  and bent the rule for this build (guardrail 3).
 - **Framing:** Not competitive. Kai's own words: "solid effort, feel good about the race."
   Train the experience, not the clock.
 - **Returning runner.** Kai came back to running after a long layoff with decades of aerobic
@@ -310,8 +312,11 @@ them. The pain rule is the only one that is also a safety rule.
    - **Discount a suspect reading.** Average HR within a few beats of the step rate may be the
      optical sensor locking onto cadence (Dec 3, 2026: 169 bpm at ~169 spm). If he felt unwell,
      it is illness. Either way, leave that run out of easy-HR trends.
-3. **The long run ramps by the 110% rule** (Analysis approach). A lost long run is repeated, never
-   jumped. If weeks are lost, the peak comes down; the ramp never goes up.
+3. **The long run ramps by the 110% rule** (Analysis approach), **bent to 112.5% for the Eugene
+   build** by Kai on Dec 11 so the peak can reach 18 mi. Conditions on the bend: the 16 and the 18
+   run only on a green week with the two long runs before them pain-free. A lost long run is
+   repeated, never jumped. If weeks are lost, the peak comes down (16–17 is still a sound
+   first-marathon peak); the ramp never goes past 112.5%.
 4. **Every run has one job:** easy, quality, long or recovery. Never add distance and pace in the
    same run: marathon-pace miles live on Tuesdays, and inside a long run only once the long runs
    are getting shorter.
@@ -401,8 +406,9 @@ Watch for:
 - Missed a run → shift the week, don't stack a makeup session. Never frame it as falling behind.
 - Easy runs over the Zone 2 ceiling → guardrail 2 decides. One is a note; two in a row in cool
   weather turn the next quality session easy and the week yellow.
-- Long run above ~110% of the longest run in the trailing 30 days → pull it back before adding
-  more. Weekly mileage is the secondary check, not the primary one.
+- Long run above ~110% of the longest run in the trailing 30 days (112.5% during the Eugene
+  build, guardrail 3) → pull it back before adding more. Weekly mileage is the secondary check,
+  not the primary one.
 - Zone 2 HR drifting down at consistent pace over multiple weeks → name it as progress, it's real signal.
 - Long run finishing with a hard surge → note it, ask if it was terrain or effort, don't
   over-correct off one data point.
