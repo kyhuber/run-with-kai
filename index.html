@@ -15,7 +15,7 @@
      since the page now reads DATA_THROUGH from data.js, that pairing would
      silently fall back to calling unsynced sessions missed. -->
 <script src="data.js?v=29"></script>
-<script src="blocks.js?v=7"></script>
+<script src="blocks.js?v=8"></script>
 
 <style>
   :root{
@@ -1457,6 +1457,9 @@
     document.getElementById("predict-title").textContent = t ? `Predicted ${t.label}` : "Predicted Test";
     document.getElementById("predict-sub").textContent = t
       ? `Every time trial and race, projected to ${uDist(t.distanceMi,1)} ${uLabel()} via Riegel's formula`
+        // Riegel from a 5K or 10K to a marathon assumes marathon-level endurance, which a first
+        // marathon on modest mileage does not have yet. Say so rather than let the number stand alone.
+        + (t.distanceMi > 20 ? " — a ceiling for a first marathon, not a forecast" : "")
       : "This block has no test defined";
     if(!t){ box.className="predict-empty"; box.innerHTML="Nothing to project to."; return; }
     const rows=benchmarks(actuals);
