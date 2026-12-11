@@ -58,6 +58,21 @@ each phase.
 - [ ] **Her Saturday core slot** is empty on the sheet. If she gave you exercises for it, share them.
 - [ ] **Splits:** a Fitness Splits screenshot after the Tuesday sessions is enough to score them.
 
+## Eugene Marathon (planned Dec 11)
+
+- [ ] **Merge the Eugene PR.** It adds the `eugene-2027` block (Jan 25 – Apr 25), keeps the Winter
+      block's long runs on the 110% ramp now that Dec 6 is known to have no long run, and adds the
+      guardrails, the Sunday readiness check and the run-history step.
+- [ ] **Register for Eugene** if you haven't, and book somewhere to stay for Apr 23–25.
+- [ ] **The peak long run.** Your 110% rule puts it at 15.5 mi on Apr 4. Most first-marathon plans
+      reach 18–20. Keep the rule, or bend it (and show your PT the long-run progression either way).
+- [ ] **What Eugene is for:** finish strong and healthy, or a time? A time goal waits for the
+      Jan 24 10K either way.
+- [ ] **Add the running check to your Sunday planning chat:** "include my weekly running check".
+- [ ] **Merge the Dec 10 exports** in the next Claude Code session (`export-2026-12-10-2351.json`
+      and its correction `-2353`: the Dec 3, 5 and 10 runs, the Dec 10 strength session, resting HR
+      through Dec 10), then publish the run history.
+
 ## Before Phase 3 (new views)
 
 - [ ] **`Z2_BAND`** for the aerobic-efficiency chart. Your project notes conflict between
@@ -113,7 +128,6 @@ each phase.
       by your account), Dec 2 (easy + strides) and Dec 8 (tempo, with the hardware-store stop),
       applies the Dec 1/2 swap from the Dec 2 handoff, and moves the Zone 2 ceiling to 147 per
       Apple's Dec 8 screen. `DATA_THROUGH` is Dec 1.
-- [ ] **Dec 3–7 were never pulled.** Did you run Thursday Dec 3, Saturday Dec 5, and the Dec 6
-      long run (5.25)? A pull covering Dec 3–7 settles it. Sunday's 5.75 depends on Dec 6: without
-      it, run 5.25 again (ramp rule).
+- [x] **Dec 3–7, pulled Dec 10:** runs on Dec 3 (Westies) and Dec 5; no Dec 6 long run. Sunday
+      Dec 13 is 5.25 (ramp rule), in the Eugene PR.
 - [ ] **Swelling** after the Dec 8 tempo — none expected, but not asked.

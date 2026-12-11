@@ -96,6 +96,42 @@ Never say "today", "yesterday", or "last night" from the environment's date. Dri
   with a stale dataset will call synced sessions missed.
 - **Runs under 1.0 mi stay out**, and every `SEEDED_ACTUALS` row needs a `dist`. A
   `CROSS_TRAINING` entry may omit `dist` (strength sessions have none) and renders as minutes.
+- **Corrections merge field by field.** When an export carries `corrects` or `supersedes`, its
+  values replace the earlier row's for those fields, even if the earlier row has more fields
+  overall. "Richer row wins" is for duplicates, not corrections: applied to a correction it
+  silently discards the fix (the Sep 8 export is the case that exposed this).
+- **Don't reset a goal pace from a disrupted session.** A run cut short, rerouted onto unplanned
+  hills, interrupted by pain or a long stop, or run as a different workout says nothing reliable
+  about goal pace. Only a clean benchmark or test moves `goalPace`, and only after Kai agrees.
+- **Leave conflicting `note` and `flags` text alone.** When two exports describe the same run
+  differently, keep both word for word. Don't blend them into one story; ask Kai if the
+  difference matters.
+
+## The Drive folder holds three kinds of file
+
+`run-health-exports` is not only exports any more. Merge only the first kind.
+
+- `export-*.json` — measurements from the phone, append-only. The only files that feed `data.js`.
+- `handoff-*.md` — notes from the phone to you: plan changes Kai asked for, and the result of his
+  Sunday readiness check. Apply the plan changes to `blocks.js` with an `adjusted` line on each
+  session, in the same PR as the data they arrived with. Never edit or delete a handoff.
+- `history-*.md` — the run history you publish for the phone (below). Derived, never merged.
+
+## After every merge: publish the run history
+
+The phone does the coaching but cannot read this repo, so it judges a run without the log behind
+it unless you send the log to it. After every PR that changes `data.js` or `blocks.js` is
+merged, check out `main` and run:
+
+```sh
+node scripts/run-history.mjs > /tmp/history.md
+node scripts/run-history.mjs --filename      # history-YYYY-MM-DD-HHMM.md, Pacific
+```
+
+Upload the output to `run-health-exports` under that name as `text/markdown`, with conversion to
+a Google type turned off. A new file every time; never edit an old one, exactly like the exports.
+If the PR is not merged yet, publish from the branch: the file's header names the commit it came
+from, so the phone can tell.
 
 ## Checking a change
 

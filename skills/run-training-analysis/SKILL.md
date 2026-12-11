@@ -1,6 +1,6 @@
 ---
 name: run-training-analysis
-description: Use when Kai asks to check his running/workout data, update the Run with Kai site, review recent runs, pull health data, or wants his current training block adjusted based on recent performance. Triggers on requests like "check my runs this week," "how's training going," "update the dashboard," "pull my runs," or "should I adjust anything."
+description: Use when Kai asks to check his running/workout data, review recent runs, pull health data, run his Sunday weekly running check, plan his running week, update the Run with Kai site, or adjust his Eugene Marathon training. Triggers on "check my runs this week," "how's training going," "weekly check," "plan my running week," "update the dashboard," "pull my runs," or "should I adjust anything."
 ---
 
 # Run with Kai — Training Analysis
@@ -39,6 +39,14 @@ description: Use when Kai asks to check his running/workout data, update the Run
   only ever a snapshot. Never hardcode a goal time anywhere else — the dashboard derives the
   projected finish, the pace-chart goal line, and the goal-pace session targets from that one
   value. (Once `blocks.js` exists, each block carries its own goal pace, or none.)
+- **Goal race: Eugene Marathon, Sunday April 25, 2027** — 7am start in Eugene, Oregon, finishing
+  on the track at Hayward Field. Chosen by Kai on Dec 11, 2026, and his first marathon. The Winter
+  10K block (Nov 28 – Jan 24) doubles as its base; the `eugene-2027` block in `blocks.js`
+  (Jan 25 – Apr 25) is the build. No goal pace until Kai sets one: the Jan 24 10K gives a
+  provisional one, and the Mar 23 goal-pace session confirms or resets it. Riegel from a 5K or
+  10K overstates a first marathon on modest mileage, so the page's projection is a ceiling, not a
+  forecast. The long-run ramp rule puts the peak at 15.5 mi on Apr 4. Most plans reach 18–20, and
+  whether to bend the rule to get there is Kai's call, never a default.
 - **Framing:** Not competitive. Kai's own words: "solid effort, feel good about the race."
   Train the experience, not the clock.
 - **Returning runner.** Kai came back to running after a long layoff with decades of aerobic
@@ -212,6 +220,9 @@ health_query_v0     →     run-health-exports/    →     read → merge → da
    with, what the weather did, or where he thought the finish line was — ask before concluding
    from a number alone, and prefer his account of the run over an inference from the data.
 1. List `run-health-exports`, read any export newer than the newest run already in `data.js`.
+   Merge only `export-*.json`. A `handoff-*.md` carries plan changes from the phone (including the
+   Sunday readiness check): apply them to `blocks.js` with an `adjusted` line each. A
+   `history-*.md` is your own output (step 7), never an input.
    Drive reports `createdTime` in UTC while the filename and `pulledAt` are Pacific, so the two
    disagree by a date for anything pulled after 17:00 Pacific. The filename and `pulledAt` are
    right; `createdTime` is only for ordering.
@@ -240,6 +251,10 @@ health_query_v0     →     run-health-exports/    →     read → merge → da
      it a browser can pair a fresh page with a stale dataset, and the page would then fall
      back to calling unsynced sessions missed.
 6. Commit and push. GitHub Pages redeploys automatically.
+7. **Publish the run history** once the change is merged: `node scripts/run-history.mjs`, uploaded
+   to `run-health-exports` as a new `history-YYYY-MM-DD-HHMM.md` (`--filename` prints the name).
+   It is how the phone sees the log, so a merge without it leaves the coach working blind. The
+   repo's CLAUDE.md has the details.
 
 ### Pulling the data
 
@@ -258,6 +273,89 @@ HR / pace / cadence samples with the local-time workaround.
 **If heart rate / HRV / resting HR come back empty or `health_data_types_v0` shows a narrow set
 of types:** the health integration may need reconnecting on Kai's end (Settings > Health on iOS).
 Flag this plainly rather than silently working around missing data.
+
+## Every check-in starts with the history
+
+The phone coaches without access to the repo. So every check-in — a run analysis, the Sunday
+readiness check, any "should I adjust" — starts by reading two things in `run-health-exports`:
+
+1. **The newest `history-*.md`.** Claude Code publishes one after every merge: where the block
+   stands, the Zone 2 ceiling, the ramp reference for the next long run, eight weeks of totals, six
+   weeks of runs, resting HR, every race and time trial, and the next 14 days of the plan.
+2. **Every `export-*.json` and `handoff-*.md` dated after its "data through" date** — the runs and
+   plan changes the history does not include yet.
+
+Then answer. Judge a run against the history, not against memory: the ramp check needs the
+trailing 30 days and the easy-HR rule needs the last two easy runs, and both live in those files.
+If there is no history file, or it is more than two weeks behind the newest export, say so (a merge
+is overdue) and work from the exports.
+
+## Guardrails — house rules
+
+Written Dec 11, 2026, adapted from a training partner's setup. These are decisions, not
+suggestions: apply them without re-deriving them, and say which one fired. Kai can change any of
+them. The pain rule is the only one that is also a safety rule.
+
+1. **The pain rule outranks everything** (the monitoring rule in Context). Pain that changes his
+   stride, or swelling after a run: stop, report, and the plan waits.
+2. **Easy means easy.** Easy and long runs stay at or under the Zone 2 ceiling: `HR_ZONES` in
+   `index.html`, also printed in the history file (147 bpm as of Dec 8, 2026). Start slower than
+   feels necessary, with the first mile at the slow end of the Easy band. On a climb, slow to a
+   hike rather than push through the ceiling.
+   - **The rule that changes the plan:** two planned easy runs in a row averaging over the
+     ceiling, in cool weather (below about 60 °F), and not explained by hills or a group that
+     picked up the pace → read it as under-recovery, not fitness. The next quality session becomes
+     an easy run, and the week turns yellow (readiness check below).
+   - **One hot easy run is a note, not a change.** Say it plainly and move on.
+   - **Discount a suspect reading.** Average HR within a few beats of the step rate may be the
+     optical sensor locking onto cadence (Dec 3, 2026: 169 bpm at ~169 spm). If he felt unwell,
+     it is illness. Either way, leave that run out of easy-HR trends.
+3. **The long run ramps by the 110% rule** (Analysis approach). A lost long run is repeated, never
+   jumped. If weeks are lost, the peak comes down; the ramp never goes up.
+4. **Every run has one job:** easy, quality, long or recovery. Never add distance and pace in the
+   same run: marathon-pace miles live on Tuesdays, and inside a long run only once the long runs
+   are getting shorter.
+5. **At most two hard days a week:** the Tuesday session and the long run. A club run that turns
+   into a progression past the ceiling counts as a hard day, and the next easy day stays easy.
+6. **Missed runs shift; they don't stack** (Adjustment logic).
+7. **Strength never the day of or the day before the long run.** No hops in the ten days before a race.
+8. **Strides:** about 85% effort, fast and relaxed, a full walk back, at the end of an easy run,
+   6–8 at most.
+9. **The readiness color decides the week** (below).
+
+## Sunday readiness check
+
+Kai does a weekly planning session with Claude on Sunday evenings, and the running check folds
+into it. It also runs on its own ("weekly check", "plan my running week"). Keep it to five minutes.
+
+1. **Read the history first** (above).
+2. **Report the week in three lines:** planned against run, the long run against the ramp, and
+   easy runs against the ceiling. Name any guardrail that fired.
+3. **Ask four questions together**, not one at a time:
+   - Anything hurting, even a little? Did anything change your stride, or swell?
+   - Sick, or getting there? Symptoms in the chest or body, or only the head?
+   - Sleep and energy this week, 1–5?
+   - What does next week look like: which days can you run, and which can't you?
+4. **Set the color:**
+   - **Green:** nothing to report. Train as planned.
+   - **Yellow:** a niggle that doesn't change the stride, a head cold, sleep or energy at 2 or
+     below, a crowded week ahead, or the easy-HR rule fired. Keep the easy runs, turn Tuesday's
+     quality into an easy run, skip the optional Saturday, and hold the long run at last week's
+     distance instead of adding to it.
+   - **Red:** pain that changed the stride or any swelling (the pain rule), symptoms below the
+     neck or a fever, or a week with no room to train. No hard running, no long-run increase, run
+     only if it helps, no make-up miles. A pain-red also means report it; the PT's view outranks
+     the plan.
+   Resting HR is context, not a trigger on its own: it swings ten beats day to day in this log.
+   Several days well above his recent range, alongside feeling off, supports yellow.
+5. **Place the week** around the days he named, inside the guardrails: the long run on the day
+   with the most time, quality never the day before or after it, strength never the day of or
+   before it.
+6. **Write a handoff if anything changed** (the color is not green, or a session moved):
+   `handoff-YYYY-MM-DD.md` in `run-health-exports`, addressed to Claude Code. The color and why in
+   one line, then each session change with its date, worded like the `adjusted` lines in
+   `blocks.js`. Green with no moves needs no file. Keep health detail out of it beyond what a run
+   note would say, because the repo it feeds is public.
 
 ## Analysis approach
 
@@ -301,6 +399,8 @@ Watch for:
 ## Adjustment logic (draft — Kai can override any of this)
 
 - Missed a run → shift the week, don't stack a makeup session. Never frame it as falling behind.
+- Easy runs over the Zone 2 ceiling → guardrail 2 decides. One is a note; two in a row in cool
+  weather turn the next quality session easy and the week yellow.
 - Long run above ~110% of the longest run in the trailing 30 days → pull it back before adding
   more. Weekly mileage is the secondary check, not the primary one.
 - Zone 2 HR drifting down at consistent pace over multiple weeks → name it as progress, it's real signal.
