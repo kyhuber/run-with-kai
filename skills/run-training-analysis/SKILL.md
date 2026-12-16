@@ -299,7 +299,9 @@ suggestions: apply them without re-deriving them, and say which one fired. Kai c
 them. The pain rule is the only one that is also a safety rule.
 
 1. **The pain rule outranks everything** (the monitoring rule in Context). Pain that changes his
-   stride, or swelling after a run: stop, report, and the plan waits.
+   stride, swelling after a run, or pain above 3–4 out of 10 during or after a run (the PT's
+   ceiling, Dec 15, 2026): stop, report, and the plan waits. Mild aches that fade within a week or
+   two are normal adaptation.
 2. **Easy means easy.** Easy and long runs stay at or under the Zone 2 ceiling: `HR_ZONES` in
    `index.html`, also printed in the history file (147 bpm as of Dec 8, 2026). Start slower than
    feels necessary, with the first mile at the slow end of the Easy band. On a climb, slow to a
@@ -323,7 +325,10 @@ them. The pain rule is the only one that is also a safety rule.
 5. **At most two hard days a week:** the Tuesday session and the long run. A club run that turns
    into a progression past the ceiling counts as a hard day, and the next easy day stays easy.
 6. **Missed runs shift; they don't stack** (Adjustment logic).
-7. **Strength never the day of or the day before the long run.** No hops in the ten days before a race.
+7. **No hard lifting within 48 hours of the long run, on either side** (the PT's rule, Dec 15,
+   2026, replacing "never the day of or the day before"). Legs go on Wednesday; Monday, the day after
+   the long run, is light upper body and core only, which is fine on any day, run days included. As
+   the running gets harder, drop the weight, not the sessions. No hops in the ten days before a race.
 8. **Strides:** about 85% effort, fast and relaxed, a full walk back, at the end of an easy run,
    6–8 at most.
 9. **The readiness color decides the week** (below).
@@ -354,8 +359,8 @@ into it. It also runs on its own ("weekly check", "plan my running week"). Keep 
    Resting HR is context, not a trigger on its own: it swings ten beats day to day in this log.
    Several days well above his recent range, alongside feeling off, supports yellow.
 5. **Place the week** around the days he named, inside the guardrails: the long run on the day
-   with the most time, quality never the day before or after it, strength never the day of or
-   before it.
+   with the most time, quality never the day before or after it, and hard lifting 48 hours clear
+   of it on both sides (guardrail 7).
 6. **Write a handoff if anything changed** (the color is not green, or a session moved):
    `handoff-YYYY-MM-DD.md` in `run-health-exports`, addressed to Claude Code. The color and why in
    one line, then each session change with its date, worded like the `adjusted` lines in
@@ -429,7 +434,8 @@ The frame: his cardio does not need running to stay fit — it needs running to 
 tolerance**, which is much slower. Program for the tissue, not the aerobic engine. These are
 general principles; anything prescribed by a clinician lives in the personal copy of this skill.
 
-- **Strength, 2×/week, intermixed with running — never the day of or the day before a long run.**
+- **Strength, 2×/week, intermixed with running — no hard lifting within 48 hours of a long run**
+  (guardrail 7). Add light push, pull and core work for arm-swing symmetry, which can go on any day.
   Single-leg-dominant work (bridges, single-leg squats, lateral lunges, hops and balance drills)
   is what the general injury-prevention literature recommends for returning runners. Loaded
   single-leg work and plyometrics are a real training stimulus: do not introduce them in race
@@ -440,7 +446,13 @@ general principles; anything prescribed by a clinician lives in the personal cop
   cadence is a *training* lever — nudge the playlist's BPM band up over weeks if it is worth
   pursuing — never a race-day instruction, and never a conscious count layered on a form cue.
   The higher-value target is the same number **not sagging** on fatigued miles, which the external
-  beat already addresses.
+  beat already addresses. **The PT set 170 as the number (Nov 28, and again Dec 15)**, which ended
+  the planned nudge toward 175: easy and long runs use a 170 BPM playlist.
+- **Warm-up and arms (PT, Dec 15).** A dynamic warm-up after foam rolling, before quality and long
+  runs: knee to chest, dynamic quad stretch with heel raise, straight-leg kicks, high knees, butt
+  kicks, walking and lateral lunges, skips, single-leg jumps. Arm cue: small, relaxed elbow jabs
+  backward, even on both sides. Introduce it on easy runs first, so it never stacks on a hard
+  session. Change one thing at a time: distance, pace and surface are never all new in one run.
 - **Fueling on long runs.** Carry the fueling principles below into long runs, not just race
   day: central fatigue sets in any time a run goes long enough, and neuromuscular precision is
   the first thing it costs.
