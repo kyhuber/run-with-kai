@@ -67,9 +67,15 @@ window.GOAL_PACE = "7:42";
 // rather than "Missed" on days nobody has looked at. The Dec 2 and Dec 8 runs are logged
 // regardless. (The rest of Nov 24, after that day's 13:11 pull, is still unseen; no session
 // falls on it.)
-window.DATA_THROUGH = "2026-12-01";
+// Dec 16, from the Dec 17 pull at 20:22 Pacific, which queried workouts Dec 12 00:00 - Dec 18
+// 00:00 and found only the Dec 12 run and the Dec 17 run. Dec 3-10 are closed by the Dec 10
+// 23:51 pull (workouts queried Dec 3-10) and Dec 11-12 by the Dec 13 02:00 pull, so every day
+// from Dec 2 to Dec 16 has now been looked at: the Dec 13 long run and the Dec 15 intervals read
+// missed, and Kai confirms he skipped them. Dec 17 was still running at the pull; its run is
+// logged regardless.
+window.DATA_THROUGH = "2026-12-16";
 
-// Logged runs. Seeded from Apple Health; latest merge Dec 8, 2026 (the Nov 28, Dec 2 and Dec 8 exports) via the
+// Logged runs. Seeded from Apple Health; latest merge Dec 17, 2026 (the Dec 10, Dec 13 and Dec 17 exports, through 2025) via the
 // run-health-exports Drive pipeline (see skills/run-training-analysis/SKILL.md).
 // Runs under 1.0 mi are excluded (accidental / partial recordings).
 // Fields: date (YYYY-MM-DD), dist (mi), mins — hrAvg / hrMax / elev optional.
@@ -1125,6 +1131,107 @@ window.SEEDED_ACTUALS = [
      {mi:4, mins:9.15, hrAvg:148},
      {mi:4.14, mins:1.38, hrAvg:147},
    ]},
+  // Thu Dec 3, from export-2026-12-10-2351 with Kai's account from 2353 (corrects). The Westies
+  // Thursday group run. `mins` is moving time: 26:18 against 29:28 elapsed, the ~3:10 stop being
+  // the club's group photo. Splits are Apple's, from Kai's Fitness screenshot. Kai thinks he may
+  // have been a little sick; HR 169 also matches the step rate, so this run's HR stays out of
+  // easy-HR trends either way (guardrail 2: discount a suspect reading).
+  {date:"2026-12-03", dist:3.02, mins:26.3, hrAvg:169, hrMax:180, elevGainFt:7, calories:327, weather:{tempF:47},
+   note:"Westies Thursday group run; the ~3:10 stop was the club's group photo. Thinks he may have been a little sick at the time. (Given Dec 10.)",
+   flags:[
+     "HR 169-173 at 9:17-9:24/mi in miles 1-2, about 24 bpm above the Dec 10 Westies run at a similar pace (147 at 9:16)",
+     "Kai thinks he may have been a little sick at the time. That fits a real elevation, as does resting HR rising over the next two days (73, 80, 85 for Dec 3-5). Average HR 169 also matches the ~169 spm step rate, so an optical sensor locking onto cadence is not ruled out. Treat this run's HR as unreliable for easy-pace HR trends either way",
+     "~3:10 stop at about 18:20-18:23, 5-6 minutes into mile 2, was the Westies group photo (Kai's account), so mile 2 is not a continuous effort",
+     "Mile 3 at 7:26, faster than the easy miles either side of the stop",
+     "Elevation gain 7 ft per the watch (Dec 10, the same Thursday group run, logged 71 ft); per-mile elevation not available",
+     "Knee/quad: not reported for this run",
+   ],
+   splits:[
+     {mi:1, mins:9.4, hrAvg:171},
+     {mi:2, mins:9.28, hrAvg:161},
+     {mi:3, mins:7.43, hrAvg:174},
+     {mi:3.02, mins:0.12, hrAvg:180},
+   ]},
+  // Sat Dec 5, from export-2026-12-10-2351 with Kai's account from 2353 (corrects). `mins` is
+  // moving time: 38:18 against 41:16 elapsed, the ~3:00 paused being a traffic light and a chat
+  // with a friend inside mile 2. Splits are Apple's, from Kai's Fitness screenshot.
+  {date:"2026-12-05", dist:3.88, mins:38.3, hrAvg:143, hrMax:154, elevGainFt:373, elev:"373 ft gain", calories:470, weather:{tempF:49},
+   note:"The stops in mile 2 were a traffic light and running into a friend he stopped to chat with briefly. (Given Dec 10.)",
+   flags:[
+     "Mile 2 at 11:28 moving pace with HR dips to 126-139: a traffic light and a brief chat with a friend he ran into (Kai's account); ~3:00 paused in total",
+     "Easy throughout: 25:56 in Z2, 7:13 in Z1, 2:02 in Z3, nothing above",
+     "373 ft elevation gain for the workout; per-mile elevation not available",
+     "Resting HR 85 on Dec 5, the highest in Dec 3-10",
+     "Knee/quad: not reported for this run",
+   ],
+   splits:[
+     {mi:1, mins:9.0, hrAvg:140},
+     {mi:2, mins:11.47, hrAvg:142},
+     {mi:3, mins:9.67, hrAvg:144},
+     {mi:3.88, mins:8.1, hrAvg:143},
+   ]},
+  // Thu Dec 10, from export-2026-12-10-2341 with Kai's account from 2351 (corrects). The Westies
+  // Thursday group run. `mins` is moving time: 26:17 against 29:38 elapsed, the ~3:20 stop being
+  // the group photo. Splits are Apple's. Weather is the Boeing Field station, not the watch;
+  // humidity is computed from station temperature and dew point.
+  {date:"2026-12-10", dist:2.93, mins:26.28, hrAvg:147, hrMax:159, elevGainFt:71, elev:"71 ft gain", calories:311, weather:{tempF:46, humidityPct:76, windMph:14},
+   note:"Westies Thursday group run; the ~3:20 stop was the group photo the club always takes partway through, not a rest or a symptom. Knee and quad felt totally fine. (Given Dec 10.)",
+   flags:[
+     "~3:20 stop about 3-4 minutes into mile 2 (\u224818:20-18:23 by HR) was the Westies group photo (Kai's account), so mile 2 is not a continuous effort",
+     "Knee/quad: totally fine (Kai's account)",
+     "Per-minute HR missing for the first ~4 minutes (buckets start 18:11)",
+     "Each mile faster than the last: 9:16, 8:55, 8:41 pace",
+     "HR 153-159 in the final two minutes; 7 s logged in Z4",
+     "Elevation 71 ft gain is the watch's elevation_ascended for the workout; per-mile elevation not available",
+     "Resting HR 80 on Dec 10, up from 64 on Dec 9; HRV 14 ms vs 24 ms",
+   ],
+   splits:[
+     {mi:1, mins:9.27, hrAvg:147},
+     {mi:2, mins:8.92, hrAvg:144},
+     {mi:2.93, mins:8.05, hrAvg:149},
+   ]},
+  // Sat Dec 12, from export-2026-12-13-0200 with Apple's splits and Kai's account from 0201
+  // (supersedes 0200 for this run). Started 23:43 Saturday, so dated Dec 12; Kai counts it as the
+  // Saturday easy run. No pause: 36:04 elapsed, 36:05 workout duration.
+  {date:"2026-12-12", dist:3.83, mins:36.08, hrAvg:141, hrMax:154, elevGainFt:372, elev:"372 ft gain", cadenceAvg:166, calories:457,
+   note:"Knee and quad fine; this was the Saturday easy run. (Given Dec 13.)",
+   flags:[
+     "Easy by the ceiling: 141 avg against the 147 Zone 2 ceiling, with 5:03 in Z3 (148-158) spread across the run and nothing above Z3",
+     "Started 23:43 Saturday, so dated Dec 12; Kai counts it as the Saturday easy run, so the Sunday Dec 13 long run is still ahead",
+     "Resting HR 79 on both Dec 11 and Dec 12, up from 67 on Dec 8; HRV 22.6 ms on Dec 12 vs 36.0 on Dec 11. Context only, not a trigger on its own",
+     "Knee/quad: fine (Kai's account)",
+   ],
+   splits:[
+     {mi:1, mins:9.35, hrAvg:139},
+     {mi:2, mins:9.67, hrAvg:144},
+     {mi:3, mins:9.22, hrAvg:142},
+     {mi:3.83, mins:7.8, hrAvg:140},
+   ]},
+  // Thu Dec 17, from export-2026-12-17-2022 with Apple's splits from 2025 (supersedes 2022 for this
+  // run). The Westies Thursday group run, run as a deliberate progression after the group photo
+  // (Kai's account). `mins` is moving time: 25:08 against 30:47 elapsed, the ~5:39 stop being the
+  // photo at about 1.5 mi, so mile 2 spans the stop and the start of the build. Splits are Apple's,
+  // from Kai's Fitness screenshot. Apple's zones: Z1 0:30, Z2 5:32, Z3 0:43, Z4 1:57, Z5 8:35 (no HR
+  // for the first ~7 minutes). Planned as an easy Zone 2 run; guardrail 5 counts a club run that
+  // becomes a progression past the ceiling as a hard day.
+  {date:"2026-12-17", dist:3.085, mins:25.13, hrAvg:161, hrMax:182, elevGainFt:37, elev:"37 ft gain", calories:333,
+   note:"Westies Thursday group run; the stop at about 1.5 mi was the club's halfway group photo. Deliberate progression after the photo. Knee and quad: a mild ache, stride unchanged. (Given Dec 17.)",
+   flags:[
+     "Planned as an easy Zone 2 run (club run substitutes); run as the Westies group run with a deliberate progression after the photo stop (Kai's account)",
+     "Everything after the photo stop was above the 147 Zone 2 ceiling (163 rising to 181 bpm), with mile 3 at 7:04 and 177 avg; Apple logged 8:35 in Z5 and 1:57 in Z4",
+     "~5:39 stop at about 1.5 mi (18:15-18:21) was the Westies group photo (Kai's account), so mile 2 is not a continuous effort",
+     "Knee/quad: mild ache, stride unchanged (Kai's account)",
+     "HR 176-181 in the fast minutes sat within a few beats of the 176-186 step rate. Pace rose with it, so a real effort is the plain reading; an optical sensor locking onto cadence is not ruled out",
+     "Per-minute HR missing for the first ~7 minutes (buckets start 18:08:44)",
+     "First run since Dec 12; Kai skipped the Dec 13 long run and the Dec 15 intervals (his account)",
+     "Resting HR 82 on Dec 17, against 64 and 66 on Dec 15-16. Context only, not a trigger on its own",
+   ],
+   splits:[
+     {mi:1, mins:8.93, hrAvg:140},
+     {mi:2, mins:8.37, hrAvg:150},
+     {mi:3, mins:7.07, hrAvg:177},
+     {mi:3.08, mins:0.75, hrAvg:177},
+   ]},
 ];
 
 // Non-running load — counted for training stress, excluded from pace analysis.
@@ -1179,6 +1286,12 @@ window.CROSS_TRAINING = [
   // Not recorded on the watch; the 45 minutes is Kai's own account, carried in the Dec 2 export.
   {date:"2026-12-01", kind:"Strength", mins:45,
    note:"PT coordination session, 45 min by Kai's account (not watch-recorded) — swapped with Wednesday's run"},
+  // Thu Dec 10 00:17 (effectively Wednesday night), from export-2026-12-10-2351. Content not in HealthKit.
+  {date:"2026-12-10", kind:"Strength", mins:6.25, hrAvg:138, hrMax:150,
+   note:"Short strength session, 6:15, started 00:17 (Wednesday night) — exercises not recorded"},
+  // Fri Dec 11 23:47, from export-2026-12-13-0200. Summary-level pull, no HR.
+  {date:"2026-12-11", kind:"Walking", dist:0.86, mins:18.16,
+   note:"Late-evening walk (started 23:47), dated by its start — cross-training only"},
 ];
 
 // Daily resting heart rate, as reported by the exports. It is the cheapest recovery
@@ -1378,7 +1491,24 @@ window.RESTING_HR = [
   {date:"2026-11-30", bpm:70},
   {date:"2026-12-01", bpm:73},
   {date:"2026-12-02", bpm:75},
+  // Dec 3-7 and Dec 9-10 from export-2026-12-10-2351, Dec 11-12 from 2026-12-13-0200, Dec 13-17
+  // from 2026-12-17-2022. Dec 5's 85 is the high of the series, two days after the Dec 3 run Kai
+  // thinks he was a little sick for.
+  {date:"2026-12-03", bpm:73},
+  {date:"2026-12-04", bpm:80},
+  {date:"2026-12-05", bpm:85},
+  {date:"2026-12-06", bpm:73},
+  {date:"2026-12-07", bpm:66},
   {date:"2026-12-08", bpm:67},
+  {date:"2026-12-09", bpm:64},
+  {date:"2026-12-10", bpm:80},
+  {date:"2026-12-11", bpm:79},
+  {date:"2026-12-12", bpm:79},
+  {date:"2026-12-13", bpm:78},
+  {date:"2026-12-14", bpm:80},
+  {date:"2026-12-15", bpm:64},
+  {date:"2026-12-16", bpm:66},
+  {date:"2026-12-17", bpm:82},
 ];
 
 // Daily heart-rate variability (SDNN, milliseconds), as reported by the exports. The pipeline
@@ -1492,4 +1622,10 @@ window.HRV = [
   {date:"2026-11-25", sdnnMs:32.2},
   {date:"2026-11-26", sdnnMs:24.8},
   {date:"2026-11-27", sdnnMs:20.0},
+  // Dec 9-10 from export-2026-12-10-2341, Dec 11-12 from 2026-12-13-0200 (daily averages, carried in
+  // their notes). The Dec 17 pull did not query HRV.
+  {date:"2026-12-09", sdnnMs:24},
+  {date:"2026-12-10", sdnnMs:14},
+  {date:"2026-12-11", sdnnMs:36.0},
+  {date:"2026-12-12", sdnnMs:22.6},
 ];
