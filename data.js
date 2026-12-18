@@ -75,7 +75,7 @@ window.GOAL_PACE = "7:42";
 // logged regardless.
 window.DATA_THROUGH = "2026-12-16";
 
-// Logged runs. Seeded from Apple Health; latest merge Dec 17, 2026 (the Dec 10, Dec 13 and Dec 17 exports) via the
+// Logged runs. Seeded from Apple Health; latest merge Dec 17, 2026 (the Dec 10, Dec 13 and Dec 17 exports, through 2025) via the
 // run-health-exports Drive pipeline (see skills/run-training-analysis/SKILL.md).
 // Runs under 1.0 mi are excluded (accidental / partial recordings).
 // Fields: date (YYYY-MM-DD), dist (mi), mins — hrAvg / hrMax / elev optional.
@@ -1207,18 +1207,18 @@ window.SEEDED_ACTUALS = [
      {mi:3, mins:9.22, hrAvg:142},
      {mi:3.83, mins:7.8, hrAvg:140},
    ]},
-  // Thu Dec 17, from export-2026-12-17-2022. The Westies Thursday group run, run as a deliberate
-  // progression after the group photo (Kai's account). `mins` is moving time: 25:08 against 30:47
-  // elapsed, the ~5:39 stop being the photo at about 1.5 mi. Splits are derived from per-minute
-  // distance (HealthKit's laps are not readable from the app right now), so mile 2 spans the stop
-  // and the start of the build, and the 0.09 mi closing partial is indicative only. Mile 1 has no
-  // split HR: per-minute HR starts 7 minutes in. Planned as an easy Zone 2 run; guardrail 5 counts
-  // a club run that becomes a progression past the ceiling as a hard day.
+  // Thu Dec 17, from export-2026-12-17-2022 with Apple's splits from 2025 (supersedes 2022 for this
+  // run). The Westies Thursday group run, run as a deliberate progression after the group photo
+  // (Kai's account). `mins` is moving time: 25:08 against 30:47 elapsed, the ~5:39 stop being the
+  // photo at about 1.5 mi, so mile 2 spans the stop and the start of the build. Splits are Apple's,
+  // from Kai's Fitness screenshot. Apple's zones: Z1 0:30, Z2 5:32, Z3 0:43, Z4 1:57, Z5 8:35 (no HR
+  // for the first ~7 minutes). Planned as an easy Zone 2 run; guardrail 5 counts a club run that
+  // becomes a progression past the ceiling as a hard day.
   {date:"2026-12-17", dist:3.085, mins:25.13, hrAvg:161, hrMax:182, elevGainFt:37, elev:"37 ft gain", calories:333,
    note:"Westies Thursday group run; the stop at about 1.5 mi was the club's halfway group photo. Deliberate progression after the photo. Knee and quad: a mild ache, stride unchanged. (Given Dec 17.)",
    flags:[
      "Planned as an easy Zone 2 run (club run substitutes); run as the Westies group run with a deliberate progression after the photo stop (Kai's account)",
-     "Everything after the photo stop was above the 147 Zone 2 ceiling (163 rising to 181 bpm), with mile 3 at 7:05 and 177 avg",
+     "Everything after the photo stop was above the 147 Zone 2 ceiling (163 rising to 181 bpm), with mile 3 at 7:04 and 177 avg; Apple logged 8:35 in Z5 and 1:57 in Z4",
      "~5:39 stop at about 1.5 mi (18:15-18:21) was the Westies group photo (Kai's account), so mile 2 is not a continuous effort",
      "Knee/quad: mild ache, stride unchanged (Kai's account)",
      "HR 176-181 in the fast minutes sat within a few beats of the 176-186 step rate. Pace rose with it, so a real effort is the plain reading; an optical sensor locking onto cadence is not ruled out",
@@ -1227,10 +1227,10 @@ window.SEEDED_ACTUALS = [
      "Resting HR 82 on Dec 17, against 64 and 66 on Dec 15-16. Context only, not a trigger on its own",
    ],
    splits:[
-     {mi:1, mins:8.93},
-     {mi:2, mins:8.2, hrAvg:150},
-     {mi:3, mins:7.08, hrAvg:177},
-     {mi:3.09, mins:0.82, hrAvg:177},
+     {mi:1, mins:8.93, hrAvg:140},
+     {mi:2, mins:8.37, hrAvg:150},
+     {mi:3, mins:7.07, hrAvg:177},
+     {mi:3.08, mins:0.75, hrAvg:177},
    ]},
 ];
 
