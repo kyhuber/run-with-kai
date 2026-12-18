@@ -396,8 +396,19 @@ window.BLOCKS = [
     // the timing rule holds. Her plan also has a dynamic warm-up and a Saturday core slot with
     // no exercises in it yet; neither is scheduled here.
     //
+    // Changed Dec 15, from the PT's notes after that day's visit. Her rule is now no hard lifting
+    // within 48 hours of a long run, and her sample week keeps it on both sides. Monday legs sat a
+    // day after the long run, so from Dec 21 the leg routine joins the coordination session on
+    // Wednesday (3 days after one long run, 4 before the next) and Monday becomes light upper
+    // body and core: push, pull and core for arm-swing symmetry, which her sample week allows on
+    // any day. The rest, staged so not everything changes at once: the dynamic warm-up goes on
+    // the quality and long runs, and the arm cue (small relaxed elbow jabs back, even on both
+    // sides) goes on easy runs only, where there is attention to spare. Cadence stays at 170,
+    // her figure again.
+    //
     // Every run: foam roll first, then the cue -- knee straight, landing soft -- and the stop
-    // rule. Pain that changes the stride, or swelling afterwards, ends the run and gets reported.
+    // rule. Pain that changes the stride, swelling afterwards, or pain above 3-4 out of 10
+    // during or after the run ends it and gets reported.
     plan:[
       // Week 1 (Nov 28 - Dec 4) — Recover. Two days after an all-out 5K: easy running only.
       {date:"2026-11-28", day:"Sat", type:"Easy", desc:"Recovery run, two days after the Turkey Trot — easy the whole way, heart rate at or under 148; walk a minute if it climbs. Music back on, 170 BPM playlist; glide, don't bounce. Don't chase the race's 182. 3.5 mi is fine if the legs are heavy. Foam roll first; cue on", dist:4},
@@ -423,52 +434,60 @@ window.BLOCKS = [
       {date:"2026-12-14", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
       {date:"2026-12-15", day:"Tue", type:"Interval", desc:"1 mi WU + 5×800 m at 5K effort (2 min easy jog between) + 1 mi CD — Turkey Trot pace, even reps, the last no faster than the first. No cadence target; let it rise with the speed", dist:4.75},
       {date:"2026-12-16", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2026-12-17", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes", dist:4},
+      {date:"2026-12-17", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
       // Week 4 (Dec 19-25) — Build. Christmas at the end of it, so Thursday is short and optional.
-      {date:"2026-12-19", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2026-12-20", day:"Sun", type:"Long", desc:"Long run, easy — at or under 147 bpm, 170 BPM playlist. Carry a gel and take it around 40 min; finish easy", dist:5.75,
+      {date:"2026-12-19", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2026-12-20", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — at or under 147 bpm, 170 BPM playlist. Carry a gel and take it around 40 min; finish easy", dist:5.75,
        adjusted:"Changed Dec 11: one step lower (was 6.25), following the Dec 13 change."},
-      {date:"2026-12-21", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2026-12-22", day:"Tue", type:"Tempo", desc:"1 mi WU + 2×1.5 mi at threshold (3 min easy jog between) + 1 mi CD — on a flat loop with no stops; the warm-up runs straight into the first rep. Hold the Tempo band and no faster than 7:00/mi. If heart rate passes 169 (top of Zone 4), ease to the band's slow end. The second rep no faster than the first. 172–176 BPM playlist for the reps", dist:5.25,
+      {date:"2026-12-21", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2026-12-22", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 2×1.5 mi at threshold (3 min easy jog between) + 1 mi CD — on a flat loop with no stops; the warm-up runs straight into the first rep. Hold the Tempo band and no faster than 7:00/mi. If heart rate passes 169 (top of Zone 4), ease to the band's slow end. The second rep no faster than the first. 172–176 BPM playlist for the reps", dist:5.25,
        adjusted:"Changed Dec 8: Dec 8's hard mile came cold after a 16 min errand stop, on a hilly return, and finished in Zone 5. Threshold belongs in Zone 4, so this one gets a flat, unbroken route, a pace ceiling and a heart-rate cue."},
-      {date:"2026-12-23", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2026-12-24", day:"Thu", type:"Easy", desc:"Easy run, short — Christmas Eve, so skip it freely. Zone 2 if you go", dist:3},
+      {date:"2026-12-23", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2026-12-24", day:"Thu", type:"Easy", desc:"Easy run, short — Christmas Eve, so skip it freely. Zone 2 if you go. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
       // Week 5 (Dec 26 - Jan 1) — Holiday down week. Less volume, no hard session, the playlist
       // nudge begins.
-      {date:"2026-12-26", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2026-12-27", day:"Sun", type:"Long", desc:"Long run, easy — shorter on purpose, the down week. 170 BPM playlist", dist:5},
-      {date:"2026-12-28", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2026-12-29", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — Zone 2, then six relaxed pickups. No workout this week", dist:4},
-      {date:"2026-12-30", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2026-12-31", day:"Thu", type:"Easy", desc:"Easy run, short — optional. Club run substitutes", dist:3},
+      {date:"2026-12-26", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2026-12-27", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — shorter on purpose, the down week. 170 BPM playlist", dist:5},
+      {date:"2026-12-28", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2026-12-29", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — Zone 2, then six relaxed pickups. No workout this week. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2026-12-30", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2026-12-31", day:"Thu", type:"Easy", desc:"Easy run, short — optional. Club run substitutes. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
       // Week 6 (Jan 2-8) — Build. The first session at 10K effort.
-      {date:"2027-01-02", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-01-03", day:"Sun", type:"Long", desc:"Long run, easy — at or under 147 bpm, 170 BPM playlist. Gel around 40 min; finish easy", dist:6.25,
+      {date:"2027-01-02", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-01-03", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — at or under 147 bpm, 170 BPM playlist. Gel around 40 min; finish easy", dist:6.25,
        adjusted:"Changed Dec 11: one step lower (was 6.75), following the Dec 13 change."},
-      {date:"2027-01-04", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-01-05", day:"Tue", type:"Interval", desc:"1 mi WU + 3×1 mi at 10K effort (3 min easy jog between) + 1 mi CD — the slow end of the Interval band, the pace you'd hold for 6 miles. Even reps; no cadence target", dist:5.5},
-      {date:"2027-01-06", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-01-07", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes", dist:4},
+      {date:"2027-01-04", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-01-05", day:"Tue", type:"Interval", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 3×1 mi at 10K effort (3 min easy jog between) + 1 mi CD — the slow end of the Interval band, the pace you'd hold for 6 miles. Even reps; no cadence target", dist:5.5},
+      {date:"2027-01-06", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-01-07", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
       // Week 7 (Jan 9-15) — Peak. The longest run of the block and the longest threshold effort.
-      {date:"2027-01-09", day:"Sat", type:"Easy", desc:"Easy run, short + 4×20 s strides — optional", dist:3},
-      {date:"2027-01-10", day:"Sun", type:"Long", desc:"Long run, easy — flat, familiar, fuelled (gel around 40 min), at or under 147 bpm, 170 BPM playlist; finish easy", dist:7,
+      {date:"2027-01-09", day:"Sat", type:"Easy", desc:"Easy run, short + 4×20 s strides — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-01-10", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — flat, familiar, fuelled (gel around 40 min), at or under 147 bpm, 170 BPM playlist; finish easy", dist:7,
        adjusted:"Changed Dec 11: 7 (was 7.25, then 6.75), rebuilt for an 18 mi peak before Eugene."},
-      {date:"2027-01-11", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-01-12", day:"Tue", type:"Tempo", desc:"1 mi WU + 3 mi at threshold + 1 mi CD — steady and even, not a race. 172–176 BPM playlist for the tempo miles", dist:5},
-      {date:"2027-01-13", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-01-14", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes", dist:4},
+      {date:"2027-01-11", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-01-12", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 3 mi at threshold + 1 mi CD — steady and even, not a race. 172–176 BPM playlist for the tempo miles", dist:5},
+      {date:"2027-01-13", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-01-14", day:"Thu", type:"Easy", desc:"Easy run — Zone 2, 170 BPM playlist. Club run substitutes. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
       // Week 8 (Jan 16-22) — Sharpen. Volume comes down; one short, quick session.
-      {date:"2027-01-16", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
+      {date:"2027-01-16", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
       // Changed Dec 11 for Eugene: the 10K is now a benchmark inside a marathon build, not a peaked
       // race, so the long run keeps climbing here instead of tapering. Tuesday's short sharpener stays.
-      {date:"2027-01-17", day:"Sun", type:"Long", desc:"Long run, easy — the longest of the block. Flat, familiar, fuelled (gel around 40 min), at or under the Zone 2 ceiling; finish easy", dist:7.75,
+      {date:"2027-01-17", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — the longest of the block. Flat, familiar, fuelled (gel around 40 min), at or under the Zone 2 ceiling; finish easy", dist:7.75,
        adjusted:"Changed Dec 11: 7.75, keeps building toward Eugene's 18 mi peak (was a 6 mi taper run). The 10K a week later is a benchmark, not a peaked race."},
       {date:"2027-01-18", day:"Mon", type:"Strength", desc:"Strength — the last session before the test: the Monday leg routine at bodyweight only, no hops", dist:0},
-      {date:"2027-01-19", day:"Tue", type:"Interval", desc:"1 mi WU + 4×400 m at 5K effort (full recovery between) + 1 mi CD — sharpen, don't dig", dist:3.5},
-      {date:"2027-01-21", day:"Thu", type:"Easy", desc:"Easy run, short — nothing hard. Club run only if it stays easy", dist:3},
+      {date:"2027-01-19", day:"Tue", type:"Interval", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 4×400 m at 5K effort (full recovery between) + 1 mi CD — sharpen, don't dig", dist:3.5},
+      {date:"2027-01-21", day:"Thu", type:"Easy", desc:"Easy run, short — nothing hard. Club run only if it stays easy. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
       // Week 9 (Jan 23-24) — Test week: the two days the block ends on.
-      {date:"2027-01-23", day:"Sat", type:"Easy", desc:"Shakeout — 2 mi easy + 4×20 s strides. Foam roll first", dist:2},
-      {date:"2027-01-24", day:"Sun", type:"Benchmark", desc:"10K time trial — flat and measured. First mile at Tempo-band effort, settle into the Interval band's slow end, then race the last two miles. Foam roll first, cue on; music or not is your call — the Turkey Trot went well without it", dist:6.2},
+      {date:"2027-01-23", day:"Sat", type:"Easy", desc:"Shakeout — 2 mi easy + 4×20 s strides. Foam roll first. Arms: small, relaxed elbow jabs back, even on both sides.", dist:2},
+      {date:"2027-01-24", day:"Sun", type:"Benchmark", desc:"10K time trial — flat and measured. First mile at Tempo-band effort, settle into the Interval band's slow end, then race the last two miles. Foam roll + dynamic warm-up first, cue on; music or not is your call — the Turkey Trot went well without it", dist:6.2},
     ],
   },
   {
@@ -494,9 +513,14 @@ window.BLOCKS = [
     },
     weekPhases:["Recover + build", "Build", "Build", "Down week", "Build", "Build", "Build", "Cutback",
                 "Build", "Peak", "Taper", "Taper", "Race week"],
-    // The shape Kai has kept since Block 1: Mon legs and Wed coordination (the PT's days), Tue
-    // quality, Thu easy with the club substituting, an optional short Saturday, Sunday long.
-    // Weeks run Monday to Sunday because the block starts on a Monday.
+    // The shape Kai has kept since Block 1: Tue quality, Thu easy with the club substituting, an
+    // optional short Saturday, Sunday long. Strength changed Dec 15 (see the Winter block): light
+    // upper body and core on Monday, legs then coordination on Wednesday, so hard lifting stays
+    // 48 hours clear of the long run on both sides. Weeks run Monday to Sunday because the block
+    // starts on a Monday.
+    //
+    // As the long runs peak, the PT's rule is to drop the weight, not the sessions: the Mar 24,
+    // Mar 31 and Apr 7 leg sessions say so, and the taper goes to bodyweight as before.
     //
     // Long runs peak at 18 mi on Apr 4, three weeks out, in line with most first-marathon plans.
     // Kai chose that on Dec 11 over the 15.5 mi peak his 110% ramp rule allowed, and bent the
@@ -511,102 +535,125 @@ window.BLOCKS = [
     //
     // Guardrails written into the sessions: never add distance and pace in the same run (marathon
     // pace lives on Tuesdays, and in a long run only once the long runs are getting shorter); at
-    // most two hard days a week; strength never the day of or the day before the long run; no hops
-    // in the last ten days. Down weeks fall every third or fourth Sunday: Feb 21 and Mar 21.
+    // most two hard days a week; no hard lifting within 48 hours of the long run, either side; no
+    // hops in the last ten days. Down weeks fall every third or fourth Sunday: Feb 21 and Mar 21.
     //
-    // Every run: foam roll first, the cue, and the stop rule. Pain that changes the stride, or
-    // swelling afterwards, ends the run and gets reported. The Sunday readiness check can turn any
+    // Every run: foam roll first (plus the dynamic warm-up before quality and long runs), the cue,
+    // and the stop rule. Pain that changes the stride, swelling afterwards, or pain above 3-4 out
+    // of 10 during or after ends the run and gets reported. The Sunday readiness check can turn any
     // week yellow or red; the skill says what that changes.
     plan:[
       // Week 1 (Jan 25-31) — Recover and build. The 10K was yesterday: no workout this week.
-      {date:"2027-01-25", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-01-26", day:"Tue", type:"Easy", desc:"Recovery run + 6×20 s strides — the slowest run of the week, two days after the 10K. Strides at about 85%, relaxed, full walk back", dist:4},
-      {date:"2027-01-27", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-01-28", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:4},
-      {date:"2027-01-30", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Skip it if the legs say so", dist:3},
-      {date:"2027-01-31", day:"Sun", type:"Long", desc:"Long run, easy — at or under the Zone 2 ceiling, flat and familiar. Gel around 40 min; finish easy", dist:8.5},
+      {date:"2027-01-25", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-01-26", day:"Tue", type:"Easy", desc:"Recovery run + 6×20 s strides — the slowest run of the week, two days after the 10K. Strides at about 85%, relaxed, full walk back. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2027-01-27", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-01-28", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2027-01-30", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Skip it if the legs say so. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-01-31", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — at or under the Zone 2 ceiling, flat and familiar. Gel around 40 min; finish easy", dist:8.5},
       // Week 2 (Feb 1-7) — Build.
-      {date:"2027-02-01", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-02-02", day:"Tue", type:"Tempo", desc:"1 mi WU + 3 mi at threshold + 1 mi CD — comfortably hard, a few words at a time, even all the way. 172–176 BPM playlist for the tempo miles", dist:5},
-      {date:"2027-02-03", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-02-04", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:4.5},
-      {date:"2027-02-06", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-02-07", day:"Sun", type:"Long", desc:"Long run, easy — at or under the Zone 2 ceiling. Gel every ~40 min; finish easy", dist:9.5},
+      {date:"2027-02-01", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-02-02", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 3 mi at threshold + 1 mi CD — comfortably hard, a few words at a time, even all the way. 172–176 BPM playlist for the tempo miles", dist:5},
+      {date:"2027-02-03", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-02-04", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4.5},
+      {date:"2027-02-06", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-02-07", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — at or under the Zone 2 ceiling. Gel every ~40 min; finish easy", dist:9.5},
       // Week 3 (Feb 8-14) — Build.
-      {date:"2027-02-08", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-02-09", day:"Tue", type:"Tempo", desc:"1 mi WU + 2×2 mi at threshold (3 min easy jog between) + 1 mi CD — the second rep no faster than the first", dist:6.25},
-      {date:"2027-02-10", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-02-11", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:5},
-      {date:"2027-02-13", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-02-14", day:"Sun", type:"Long", desc:"Long run, easy — at or under the Zone 2 ceiling. Gel every ~40 min; finish easy", dist:10.5},
+      {date:"2027-02-08", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-02-09", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 2×2 mi at threshold (3 min easy jog between) + 1 mi CD — the second rep no faster than the first", dist:6.25},
+      {date:"2027-02-10", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-02-11", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:5},
+      {date:"2027-02-13", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-02-14", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — at or under the Zone 2 ceiling. Gel every ~40 min; finish easy", dist:10.5},
       // Week 4 (Feb 15-21) — Down week. No workout, shorter long run.
-      {date:"2027-02-15", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-02-16", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — no workout this week", dist:4},
-      {date:"2027-02-17", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-02-18", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:4},
-      {date:"2027-02-20", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-02-21", day:"Sun", type:"Long", desc:"Long run, easy — shorter on purpose, the down week", dist:8},
+      {date:"2027-02-15", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-02-16", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — no workout this week. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2027-02-17", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-02-18", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2027-02-20", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-02-21", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — shorter on purpose, the down week", dist:8},
       // Week 5 (Feb 22-28) — Build. First marathon-pace miles, on a Tuesday, never in a growing long run.
-      {date:"2027-02-22", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-02-23", day:"Tue", type:"Tempo", desc:"1 mi WU + 4 mi at marathon pace + 1 mi CD — goal pace once one is set; until then steady marathon effort, full sentences possible, well short of threshold", dist:6, useGoal:true},
-      {date:"2027-02-24", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-02-25", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:5},
-      {date:"2027-02-27", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3.5},
-      {date:"2027-02-28", day:"Sun", type:"Long", desc:"Long run, easy — at or under the Zone 2 ceiling. First double-digit run: gel every ~40 min, finish easy", dist:11.75},
+      {date:"2027-02-22", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-02-23", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 4 mi at marathon pace + 1 mi CD — goal pace once one is set; until then steady marathon effort, full sentences possible, well short of threshold", dist:6, useGoal:true},
+      {date:"2027-02-24", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-02-25", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:5},
+      {date:"2027-02-27", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3.5},
+      {date:"2027-02-28", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — at or under the Zone 2 ceiling. First double-digit run: gel every ~40 min, finish easy", dist:11.75},
       // Week 6 (Mar 1-7) — Build.
-      {date:"2027-03-01", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-03-02", day:"Tue", type:"Tempo", desc:"1 mi WU + 3×1.5 mi at threshold (3 min easy jog between) + 1 mi CD — even reps, the last no faster than the first", dist:7},
-      {date:"2027-03-03", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-03-04", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:5.5},
-      {date:"2027-03-06", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3.5},
-      {date:"2027-03-07", day:"Sun", type:"Long", desc:"Long run, easy — at or under the Zone 2 ceiling. Practise race fuelling: a gel every ~40 min, the product you'll race with", dist:13},
+      {date:"2027-03-01", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-03-02", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 3×1.5 mi at threshold (3 min easy jog between) + 1 mi CD — even reps, the last no faster than the first", dist:7},
+      {date:"2027-03-03", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-03-04", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:5.5},
+      {date:"2027-03-06", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3.5},
+      {date:"2027-03-07", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — at or under the Zone 2 ceiling. Practise race fuelling: a gel every ~40 min, the product you'll race with", dist:13},
       // Week 7 (Mar 8-14) — Build. Thursday becomes a medium-long run.
-      {date:"2027-03-08", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-03-09", day:"Tue", type:"Tempo", desc:"1 mi WU + 5 mi at marathon pace + 1 mi CD — goal pace if set, otherwise steady marathon effort. Even, and no faster than the band", dist:7, useGoal:true},
-      {date:"2027-03-10", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-03-11", day:"Thu", type:"Easy", desc:"Medium-long easy run — at or under the Zone 2 ceiling. Club run substitutes only if you add the miles", dist:6},
-      {date:"2027-03-13", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3.5},
-      {date:"2027-03-14", day:"Sun", type:"Long", desc:"Long run, easy — race fuelling, flat route. Finish easy", dist:14.5},
+      {date:"2027-03-08", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-03-09", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 5 mi at marathon pace + 1 mi CD — goal pace if set, otherwise steady marathon effort. Even, and no faster than the band", dist:7, useGoal:true},
+      {date:"2027-03-10", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-03-11", day:"Thu", type:"Easy", desc:"Medium-long easy run — at or under the Zone 2 ceiling. Club run substitutes only if you add the miles. Arms: small, relaxed elbow jabs back, even on both sides.", dist:6},
+      {date:"2027-03-13", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3.5},
+      {date:"2027-03-14", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — race fuelling, flat route. Finish easy", dist:14.5},
       // Week 8 (Mar 15-21) — Cutback week: a shorter long run and no workout, before the two biggest runs.
-      {date:"2027-03-15", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-03-16", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — no workout this week", dist:4},
-      {date:"2027-03-17", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-03-18", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:4},
-      {date:"2027-03-21", day:"Sun", type:"Long", desc:"Long run, easy — the cutback: shorter on purpose, so the last two big runs land on fresh legs. Race fuelling; finish easy", dist:11},
+      {date:"2027-03-15", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-03-16", day:"Tue", type:"Easy", desc:"Easy run + 6×20 s strides — no workout this week. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2027-03-17", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-03-18", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2027-03-21", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — the cutback: shorter on purpose, so the last two big runs land on fresh legs. Race fuelling; finish easy", dist:11},
       // Week 9 (Mar 22-28) — Build. Tuesday is the goal-pace check: it confirms or resets the goal.
-      {date:"2027-03-22", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-03-23", day:"Tue", type:"Tempo", desc:"Goal-pace check — 2 mi WU + 5 mi at goal marathon pace + 1 mi CD. If the pace takes threshold effort to hold, the goal is too fast: say so and reset it", dist:8, useGoal:true},
-      {date:"2027-03-24", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-03-25", day:"Thu", type:"Easy", desc:"Medium-long easy run — at or under the Zone 2 ceiling", dist:6},
-      {date:"2027-03-27", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-03-28", day:"Sun", type:"Long", desc:"Long run, easy — 16 mi, race fuelling, flat route. Finish easy", dist:16},
+      {date:"2027-03-22", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-03-23", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. Goal-pace check — 2 mi WU + 5 mi at goal marathon pace + 1 mi CD. If the pace takes threshold effort to hold, the goal is too fast: say so and reset it", dist:8, useGoal:true},
+      {date:"2027-03-24", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching Lighter weights than earlier weeks: keep the session, drop the load (the PT's rule as the running gets harder)", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-03-25", day:"Thu", type:"Easy", desc:"Medium-long easy run — at or under the Zone 2 ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:6},
+      {date:"2027-03-27", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-03-28", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — 16 mi, race fuelling, flat route. Finish easy", dist:16},
       // Week 10 (Mar 29 - Apr 4) — Peak. The longest run of the plan, three weeks before the race.
-      {date:"2027-03-29", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-03-30", day:"Tue", type:"Tempo", desc:"1 mi WU + 3 mi at threshold + 1 mi CD — steady, not a race", dist:5},
-      {date:"2027-03-31", day:"Wed", type:"Strength", desc:"Strength, coordination (the PT's Wednesday) — runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds", dist:0},
-      {date:"2027-04-01", day:"Thu", type:"Easy", desc:"Medium-long easy run — at or under the Zone 2 ceiling", dist:6},
-      {date:"2027-04-03", day:"Sat", type:"Easy", desc:"Easy run, short — optional, and skip it freely before the peak run", dist:3},
-      {date:"2027-04-04", day:"Sun", type:"Long", desc:"Peak long run, easy — 18 mi, the longest of the plan. Full dress rehearsal: race-morning breakfast, race shoes and kit, race fuelling. Flat route; walk the aid-station minutes if you like. Finish easy", dist:18},
+      {date:"2027-03-29", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-03-30", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 3 mi at threshold + 1 mi CD — steady, not a race", dist:5},
+      {date:"2027-03-31", day:"Wed", type:"Strength", desc:"Strength, legs then coordination (the PT's two leg sessions, back to back) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8; then runner's balance 2×10, skaters 2×20, single-leg forward hop ×3 for 10 rounds, single-leg pogo 20 s each: in place, front-to-back, side-to-side; clock hop 10 rounds; 5 min stretching Lighter weights than earlier weeks: keep the session, drop the load (the PT's rule as the running gets harder)", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-04-01", day:"Thu", type:"Easy", desc:"Medium-long easy run — at or under the Zone 2 ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:6},
+      {date:"2027-04-03", day:"Sat", type:"Easy", desc:"Easy run, short — optional, and skip it freely before the peak run. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-04-04", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Peak long run, easy — 18 mi, the longest of the plan. Full dress rehearsal: race-morning breakfast, race shoes and kit, race fuelling. Flat route; walk the aid-station minutes if you like. Finish easy", dist:18},
       // Week 11 (Apr 5-11) — Taper. Volume comes down; marathon pace stays in.
-      {date:"2027-04-05", day:"Mon", type:"Strength", desc:"Strength, legs (the PT's Monday) — bridge 2×20 (progress to single-leg), Bulgarian split squat 10 lb each hand 3×10, lateral lunge 15 lb kettlebell 3×10 (hinge forward, heel down, knee in line with foot), single-leg deadlift 20 lb 3×8, then 5 min stretching", dist:0},
-      {date:"2027-04-06", day:"Tue", type:"Tempo", desc:"1 mi WU + 4 mi at goal marathon pace + 1 mi CD", dist:6, useGoal:true},
-      {date:"2027-04-07", day:"Wed", type:"Strength", desc:"Strength, coordination — the last session with hops. Nothing new, nothing heavier than usual", dist:0},
-      {date:"2027-04-08", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:5},
-      {date:"2027-04-10", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-04-11", day:"Sun", type:"Long", desc:"Long run, easy — last 2 mi at goal marathon pace, no faster. The distance is falling, so pace can come back in", dist:12},
+      {date:"2027-04-05", day:"Mon", type:"Strength", desc:"Strength, upper body + core, light — push, pull and core from the PT's Dec 15 program (bird dog, push-up, bent-over row, dumbbell chest press, suitcase carry). It's for arm-swing symmetry: easy loads, no leg work the day after the long run", dist:0,
+       adjusted:"Changed Dec 15: the PT's new rule keeps hard lifting 48 h away from a long run on both sides, so the leg routine moved to Wednesday and Monday became light upper body and core."},
+      {date:"2027-04-06", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 4 mi at goal marathon pace + 1 mi CD", dist:6, useGoal:true},
+      {date:"2027-04-07", day:"Wed", type:"Strength", desc:"Strength, legs then coordination — the last session with hops. Nothing new, and lighter weights than usual", dist:0,
+       adjusted:"Changed Dec 15: the leg routine moved here from Monday, to keep hard lifting 48 h clear of both long runs (the PT's Dec 15 rule)."},
+      {date:"2027-04-08", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:5},
+      {date:"2027-04-10", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-04-11", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — last 2 mi at goal marathon pace, no faster. The distance is falling, so pace can come back in", dist:12},
       // Week 12 (Apr 12-18) — Taper.
       {date:"2027-04-12", day:"Mon", type:"Strength", desc:"Strength, legs — bodyweight only, no added load", dist:0},
-      {date:"2027-04-13", day:"Tue", type:"Tempo", desc:"1 mi WU + 3 mi at goal marathon pace + 1 mi CD", dist:5, useGoal:true},
+      {date:"2027-04-13", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 3 mi at goal marathon pace + 1 mi CD", dist:5, useGoal:true},
       {date:"2027-04-14", day:"Wed", type:"Strength", desc:"Strength, coordination — balance work only, no hops", dist:0},
-      {date:"2027-04-15", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling", dist:4},
-      {date:"2027-04-17", day:"Sat", type:"Easy", desc:"Easy run, short — optional", dist:3},
-      {date:"2027-04-18", day:"Sun", type:"Long", desc:"Long run, easy — the last one. Comfortable, nothing to prove", dist:8},
+      {date:"2027-04-15", day:"Thu", type:"Easy", desc:"Easy run — at or under the Zone 2 ceiling, 170 BPM playlist. Club run substitutes, and counts as easy only if it stays under the ceiling. Arms: small, relaxed elbow jabs back, even on both sides.", dist:4},
+      {date:"2027-04-17", day:"Sat", type:"Easy", desc:"Easy run, short — optional. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
+      {date:"2027-04-18", day:"Sun", type:"Long", desc:"Foam roll + dynamic warm-up first. Long run, easy — the last one. Comfortable, nothing to prove", dist:8},
       // Week 13 (Apr 19-25) — Race week.
       {date:"2027-04-19", day:"Mon", type:"Strength", desc:"Strength — the last session: the Monday leg routine at bodyweight only, no hops", dist:0},
-      {date:"2027-04-20", day:"Tue", type:"Tempo", desc:"1 mi WU + 2 mi at goal marathon pace + 1 mi CD — a reminder of the pace, not a workout", dist:4, useGoal:true},
-      {date:"2027-04-22", day:"Thu", type:"Easy", desc:"Shakeout — 3 mi easy + 4×20 s strides. Test race-morning breakfast and the race gel one last time", dist:3},
+      {date:"2027-04-20", day:"Tue", type:"Tempo", desc:"Foam roll + dynamic warm-up first. 1 mi WU + 2 mi at goal marathon pace + 1 mi CD — a reminder of the pace, not a workout", dist:4, useGoal:true},
+      {date:"2027-04-22", day:"Thu", type:"Easy", desc:"Shakeout — 3 mi easy + 4×20 s strides. Test race-morning breakfast and the race gel one last time. Arms: small, relaxed elbow jabs back, even on both sides.", dist:3},
       {date:"2027-04-23", day:"Fri", type:"Rest", desc:"Rest — travel to Eugene, expo opens. Carb-forward meals across the day", dist:0},
-      {date:"2027-04-24", day:"Sat", type:"Easy", desc:"Shakeout in Eugene, optional — 2 mi very easy. Main carb day, early night", dist:2},
+      {date:"2027-04-24", day:"Sat", type:"Easy", desc:"Shakeout in Eugene, optional — 2 mi very easy. Main carb day, early night. Arms: small, relaxed elbow jabs back, even on both sides.", dist:2},
       {date:"2027-04-25", day:"Sun", type:"Race", desc:"🏁 EUGENE MARATHON — 7am start, finish on the track at Hayward Field. Foam roll in warmup, cue on, race fuelling as rehearsed, first 10 miles slower than you want", dist:26.2, useGoal:true},
     ],
   },
