@@ -70,7 +70,7 @@ each phase.
 - [x] **What Eugene is for:** finish strong and healthy (Dec 11). A time goal can come from the
       benchmarks later.
 - [ ] **Add the running check to your Sunday planning chat:** "include my weekly running check".
-- [ ] **Merge the Dec 10 exports** in the next Claude Code session (`export-2026-12-10-2351.json`
+- [x] **Merge the Dec 10 exports** in the next Claude Code session (`export-2026-12-10-2351.json`
       and its correction `-2353`: the Dec 3, 5 and 10 runs, the Dec 10 strength session, resting HR
       through Dec 10), then publish the run history.
 
@@ -132,3 +132,13 @@ each phase.
 - [x] **Dec 3–7, pulled Dec 10:** runs on Dec 3 (Westies) and Dec 5; no Dec 6 long run. Sunday
       Dec 13 is 5.25 (ramp rule), in the Eugene PR.
 - [ ] **Swelling** after the Dec 8 tempo — none expected, but not asked.
+
+## Dec 24 data PR
+
+- [ ] **Merge the Dec 24 PR** — it logs the Dec 19 easy run and the Dec 22 threshold session, the
+      Dec 21 skiing, and resting HR and HRV through Dec 22. `DATA_THROUGH` is Dec 22. No plan changes.
+- [ ] **Dec 20 long run:** skipped on purpose? It counts as missed until you give a reason.
+- [ ] **How the knee felt on Dec 23**, the morning after the threshold run.
+- [ ] **Sunday Dec 27 check:** three runs in a row with a mild knee or quad ache, and two long runs
+      lost, so decide the week's color and whether Jan 3 stays at 6.25 mi. The longest run in the
+      last 30 days is 5.37 mi, which puts the 110% cap at 5.9.
