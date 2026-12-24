@@ -136,9 +136,11 @@ each phase.
 ## Dec 24 data PR
 
 - [ ] **Merge the Dec 24 PR** — it logs the Dec 19 easy run and the Dec 22 threshold session, the
-      Dec 21 skiing, and resting HR and HRV through Dec 22. `DATA_THROUGH` is Dec 22. No plan changes.
-- [ ] **Dec 20 long run:** skipped on purpose? It counts as missed until you give a reason.
-- [ ] **How the knee felt on Dec 23**, the morning after the threshold run.
+      Dec 21 skiing, the Dec 23 strength session, and resting HR and HRV through Dec 22.
+      `DATA_THROUGH` is Dec 22. No changes to upcoming sessions.
+- [x] **Dec 20 long run:** skipped on purpose, for snow and closed roads (Dec 24).
+- [x] **Knee the morning of Dec 23:** fine (Dec 24).
+- [x] **Strength:** done Dec 23, not Dec 21 (Dec 24).
 - [ ] **Sunday Dec 27 check:** three runs in a row with a mild knee or quad ache, and two long runs
       lost, so decide the week's color and whether Jan 3 stays at 6.25 mi. The longest run in the
       last 30 days is 5.37 mi, which puts the 110% cap at 5.9.

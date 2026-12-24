@@ -78,7 +78,8 @@ window.GOAL_PACE = "7:42";
 // Dec 20, skiing on Dec 21 and the Tuesday session on Dec 22 (it finished at 00:20 on Dec 23 and
 // belongs to Dec 22). Dec 18 is closed by the Dec 19 14:15 pull, which found no workouts. The
 // evenings of Dec 17 and Dec 19, after those days' pulls, are unseen; both days' runs are logged.
-// The Dec 20 long run reads missed with no reason attached, because no export gives one.
+// Kai skipped the Dec 20 long run on purpose (snow and closed roads); the reason is on that session
+// in blocks.js. Dec 23 is not closed: his Dec 24 account covers its strength session and nothing else.
 window.DATA_THROUGH = "2026-12-22";
 
 // Logged runs. Seeded from Apple Health; latest merge Dec 24, 2026 (the Dec 19, Dec 21 and Dec 23 exports, through 0238) via the
@@ -1269,7 +1270,7 @@ window.SEEDED_ACTUALS = [
   // lead-in, 37 s earlier, was recorded as Walking and sits in CROSS_TRAINING.
   {date:"2026-12-22", dist:5.37, mins:44.32, hrAvg:151, hrMax:173, cadenceAvg:173, calories:632,
    weather:{tempF:36, conditions:"Cloudy"},
-   note:"Knee pain never went above 3 out of 10. At times he started to sense pain on the upper left side and refocused on jabbing the elbows straight back (the PT's arm cue). He says that keeps his torso pointing forward instead of twisting side to side, and the knees seem to follow. It did not make him pain-free at once, but noticeably reduced the pain. It was the right knee, and there has never been any pain on the left side; he doesn't think the pain changed his stride; no ache or swelling about two hours after the finish. (Given Dec 23.)",
+   note:"Knee pain never went above 3 out of 10. At times he started to sense pain on the upper left side and refocused on jabbing the elbows straight back (the PT's arm cue). He says that keeps his torso pointing forward instead of twisting side to side, and the knees seem to follow. It did not make him pain-free at once, but noticeably reduced the pain. It was the right knee, and there has never been any pain on the left side; he doesn't think the pain changed his stride; no ache or swelling about two hours after the finish. (Given Dec 23.) The knee felt fine the morning of Dec 23. (Given Dec 24.)",
    flags:[
      "Planned structure completed: both 1.5 mi reps, a 3:00 jog, about 1 mi of cooldown",
      "Both reps slower than the block's 7:00-7:15 Tempo band: 7:34 and 7:20",
@@ -1294,7 +1295,7 @@ window.SEEDED_ACTUALS = [
 ];
 
 // Non-running load — counted for training stress, excluded from pace analysis.
-// Fields: date, kind, dist (mi), mins — hrAvg / hrMax / note optional.
+// Fields: date, kind — dist (mi) / mins / hrAvg / hrMax / note optional.
 window.CROSS_TRAINING = [
   {date:"2026-08-01", kind:"Cycling", dist:4.50, mins:19.3, note:"Replaced Sat tempo"},
   {date:"2026-08-01", kind:"Cycling", dist:2.68, mins:11.1, note:""},
@@ -1359,6 +1360,10 @@ window.CROSS_TRAINING = [
   // recorded, and under 1.0 mi it would stay out of SEEDED_ACTUALS either way.
   {date:"2026-12-22", kind:"Walking", dist:0.73, mins:6.31, hrAvg:138, hrMax:147,
    note:"Lead-in to the threshold run, 24 ft gain. The watch labelled it a walk, but the pace (8:38/mi) and step rate are a run's"},
+  // Wed Dec 23, from Kai's account on Dec 24; no export covers the day. He gave no duration, so none
+  // is entered.
+  {date:"2026-12-23", kind:"Strength",
+   note:"Strength session, by Kai's account (given Dec 24)"},
 ];
 
 // Daily resting heart rate, as reported by the exports. It is the cheapest recovery
