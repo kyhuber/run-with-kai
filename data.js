@@ -73,9 +73,16 @@ window.GOAL_PACE = "7:42";
 // from Dec 2 to Dec 16 has now been looked at: the Dec 13 long run and the Dec 15 intervals read
 // missed, and Kai confirms he skipped them. Dec 17 was still running at the pull; its run is
 // logged regardless.
-window.DATA_THROUGH = "2026-12-16";
+//
+// Dec 22, from the Dec 23 pull at 00:34 Pacific, which covers Dec 20-22 and found no workout on
+// Dec 20, skiing on Dec 21 and the Tuesday session on Dec 22 (it finished at 00:20 on Dec 23 and
+// belongs to Dec 22). Dec 18 is closed by the Dec 19 14:15 pull, which found no workouts. The
+// evenings of Dec 17 and Dec 19, after those days' pulls, are unseen; both days' runs are logged.
+// Kai skipped the Dec 20 long run on purpose (snow and closed roads); the reason is on that session
+// in blocks.js. Dec 23 is not closed: his Dec 24 account covers its strength session and nothing else.
+window.DATA_THROUGH = "2026-12-22";
 
-// Logged runs. Seeded from Apple Health; latest merge Dec 17, 2026 (the Dec 10, Dec 13 and Dec 17 exports, through 2025) via the
+// Logged runs. Seeded from Apple Health; latest merge Dec 24, 2026 (the Dec 19, Dec 21 and Dec 23 exports, through 0238) via the
 // run-health-exports Drive pipeline (see skills/run-training-analysis/SKILL.md).
 // Runs under 1.0 mi are excluded (accidental / partial recordings).
 // Fields: date (YYYY-MM-DD), dist (mi), mins — hrAvg / hrMax / elev optional.
@@ -1232,10 +1239,63 @@ window.SEEDED_ACTUALS = [
      {mi:3, mins:7.07, hrAvg:177},
      {mi:3.08, mins:0.75, hrAvg:177},
    ]},
+  // Sat Dec 19, from export-2026-12-19-1415 with Kai's Dec 21 answers from 2026-12-21-2219
+  // (corrects). No pause: 31:39 elapsed and duration. Splits are Apple's, from Kai's Fitness
+  // screenshot. Apple's zones: Z1 12:51, Z2 15:36, Z3 3:11, nothing above; boundaries unchanged
+  // since Dec 8. The temperature is a weather-service reading seven minutes after the finish, not
+  // the watch's. The third flag says "the day after" Dec 17; it was two days after. Kept verbatim.
+  {date:"2026-12-19", dist:3.503, mins:31.65, hrAvg:139, hrMax:153, elevGainFt:374, elev:"374 ft gain", cadenceAvg:172, calories:419,
+   weather:{tempF:42, conditions:"Very light mist, no rain"},
+   note:"Dynamic warm-up done beforehand. Used the PT's elbow-jab arm cue and found it helpful for keeping his upper body from swinging too far. Almost no knee pain during the run; after getting home, an ache just above the right kneecap, about 3 out of 10. (Given Dec 19.) The ache has not changed how he walks or takes stairs, and there is no swelling. (Given Dec 21.)",
+   flags:[
+     "Post-run ache just above the right kneecap, about 3/10 (Kai's account), near-zero during the run; no change to walking or stairs and no swelling (Kai's account, Dec 21)",
+     "Second run in a row with an ache afterward (Dec 17: mild knee/quad ache, stride unchanged)",
+     "Easy run held under the 147 ceiling the day after Dec 17's progression past it",
+     "Mile 1 was the fastest full mile (8:46 at HR 134)",
+     "Ran 3.5 mi against an optional 3 mi",
+   ],
+   splits:[
+     {mi:1, mins:8.77, hrAvg:134},
+     {mi:2, mins:9.15, hrAvg:142},
+     {mi:3, mins:8.93, hrAvg:139},
+     {mi:3.5, mins:4.72, hrAvg:145},
+   ]},
+  // Tue Dec 22, from export-2026-12-23-0034 with Kai's account from 0056 and 0238 (each corrects
+  // the one before). Ran 23:35-00:20 with no pause, so it is dated by its start. The threshold
+  // session, on Apple's intervals: warm-up 1.00 mi 8:50 · rep 1 1.50 mi 11:21 (7:34/mi) · jog
+  // 0.32 mi 3:00 · rep 2 1.50 mi 11:00 (7:20/mi), then about 1.02 mi of cooldown by subtraction.
+  // Judge the reps on those: the mile splits mix reps, jog and cooldown. The closing 0.37 mi has no
+  // measured split, so it is left out. HealthKit returned no elevation for this run. The
+  // temperature is a weather-service reading about 35 minutes after the finish. The 0.73 mi
+  // lead-in, 37 s earlier, was recorded as Walking and sits in CROSS_TRAINING.
+  {date:"2026-12-22", dist:5.37, mins:44.32, hrAvg:151, hrMax:173, cadenceAvg:173, calories:632,
+   weather:{tempF:36, conditions:"Cloudy"},
+   note:"Knee pain never went above 3 out of 10. At times he started to sense pain on the upper left side and refocused on jabbing the elbows straight back (the PT's arm cue). He says that keeps his torso pointing forward instead of twisting side to side, and the knees seem to follow. It did not make him pain-free at once, but noticeably reduced the pain. It was the right knee, and there has never been any pain on the left side; he doesn't think the pain changed his stride; no ache or swelling about two hours after the finish. (Given Dec 23.) The knee felt fine the morning of Dec 23. (Given Dec 24.)",
+   flags:[
+     "Planned structure completed: both 1.5 mi reps, a 3:00 jog, about 1 mi of cooldown",
+     "Both reps slower than the block's 7:00-7:15 Tempo band: 7:34 and 7:20",
+     "Rep 2 was 14 s/mi faster than rep 1; the plan said no faster than the first",
+     "Heart rate passed the session's 169 cue briefly, once in each rep; max 173",
+     "Rep 1 heart rate dipped to about 142 mid-rep at near-steady speed and cadence; terrain or a sensor reading are both possible, not established",
+     "Apple's intervals: warm-up 1.00 mi 8:50 (8:50/mi); rep 1 1.50 mi 11:21 (7:34/mi); jog 0.32 mi 3:00 (9:06/mi); rep 2 1.50 mi 11:00 (7:20/mi); recovery 180 ft 0:20",
+     "Mile splits mix reps, jog and cooldown; use the intervals in the note to judge the reps",
+     "Preceded by a 0.73 mi lead-in logged as Walking: 6.10 mi together, against a longest run of 4.91 mi in the prior 30 days",
+     "Day after downhill skiing (4,967 ft descended)",
+     "No workout in HealthKit on Dec 20, the planned 5.25 mi long run",
+     "Right knee pain during the run, upper left side, at most 3/10; he doesn't think it changed his stride; no ache or swelling about two hours after (Kai's account). Third run in a row with some knee or quad ache, after Dec 17 and Dec 19",
+     "Refocusing on the elbow-jab cue noticeably reduced the pain mid-run, without removing it at once (Kai's account)",
+   ],
+   splits:[
+     {mi:1, mins:8.78, hrAvg:136},
+     {mi:2, mins:7.60, hrAvg:152},
+     {mi:3, mins:8.00, hrAvg:157},
+     {mi:4, mins:7.13, hrAvg:166},
+     {mi:5, mins:9.52, hrAvg:152},
+   ]},
 ];
 
 // Non-running load — counted for training stress, excluded from pace analysis.
-// Fields: date, kind, dist (mi), mins — hrAvg / hrMax / note optional.
+// Fields: date, kind — dist (mi) / mins / hrAvg / hrMax / note optional.
 window.CROSS_TRAINING = [
   {date:"2026-08-01", kind:"Cycling", dist:4.50, mins:19.3, note:"Replaced Sat tempo"},
   {date:"2026-08-01", kind:"Cycling", dist:2.68, mins:11.1, note:""},
@@ -1292,6 +1352,18 @@ window.CROSS_TRAINING = [
   // Fri Dec 11 23:47, from export-2026-12-13-0200. Summary-level pull, no HR.
   {date:"2026-12-11", kind:"Walking", dist:0.86, mins:18.16,
    note:"Late-evening walk (started 23:47), dated by its start — cross-training only"},
+  // Mon Dec 21 and Tue Dec 22, from export-2026-12-23-0034. `mins` for the skiing is the workout
+  // duration HealthKit reports, against 2:44 elapsed; no HR or distance came back.
+  {date:"2026-12-21", kind:"Downhill skiing", mins:57.08,
+   note:"4,967 ft descended, 2 h 44 min start to finish — cross-training only"},
+  // The watch called this Walking, but 8:38/mi at 169-174 steps a minute is running. Kept as
+  // recorded, and under 1.0 mi it would stay out of SEEDED_ACTUALS either way.
+  {date:"2026-12-22", kind:"Walking", dist:0.73, mins:6.31, hrAvg:138, hrMax:147,
+   note:"Lead-in to the threshold run, 24 ft gain. The watch labelled it a walk, but the pace (8:38/mi) and step rate are a run's"},
+  // Wed Dec 23, from Kai's account on Dec 24; no export covers the day. He gave no duration, so none
+  // is entered.
+  {date:"2026-12-23", kind:"Strength",
+   note:"Strength session, by Kai's account (given Dec 24)"},
 ];
 
 // Daily resting heart rate, as reported by the exports. It is the cheapest recovery
@@ -1509,6 +1581,12 @@ window.RESTING_HR = [
   {date:"2026-12-15", bpm:64},
   {date:"2026-12-16", bpm:66},
   {date:"2026-12-17", bpm:82},
+  // Dec 18-19 from export-2026-12-19-1415, Dec 20-22 from 2026-12-23-0034.
+  {date:"2026-12-18", bpm:73},
+  {date:"2026-12-19", bpm:71},
+  {date:"2026-12-20", bpm:77},
+  {date:"2026-12-21", bpm:64},
+  {date:"2026-12-22", bpm:68},
 ];
 
 // Daily heart-rate variability (SDNN, milliseconds), as reported by the exports. The pipeline
@@ -1628,4 +1706,8 @@ window.HRV = [
   {date:"2026-12-10", sdnnMs:14},
   {date:"2026-12-11", sdnnMs:36.0},
   {date:"2026-12-12", sdnnMs:22.6},
+  // Dec 20-22 from export-2026-12-23-0034's notes (daily averages). The Dec 19 pull carried none.
+  {date:"2026-12-20", sdnnMs:27.9},
+  {date:"2026-12-21", sdnnMs:26.1},
+  {date:"2026-12-22", sdnnMs:40.2},
 ];
